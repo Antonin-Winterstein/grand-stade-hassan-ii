@@ -1,0 +1,7 @@
+# Fichiers créés par macOS et par Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Dossier du site, créé pendant la publication
+_site/

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Actus du Grand Stade Hassan II</title>
+<meta name="theme-color" content="#09223a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@500&family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2b48;--deep:#09223a;--line:#9cc0e6;--ink:#eef4fb;--mute:#a9c2dc;--red:#c1272d;--grid:rgba(156,192,230,.08);--grid2:rgba(156,192,230,.16);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:Montserrat,"Segoe UI",system-ui,sans-serif;--arab:Cairo,Tahoma,sans-serif;--inter:Inter,system-ui,sans-serif;
+ --paper:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+html.lock,html.lock body{overflow:hidden}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;background-color:var(--bg);background-image:var(--paper);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--page,1100px);margin-inline:auto}
+[lang=ar]{font-family:var(--arab)}
+
+/* Terminal git pull */
+.term{background:var(--deep);border-bottom:1px solid var(--grid2);padding-block:12px;padding-top:max(12px,env(safe-area-inset-top,0px))}
+.pull{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;width:100%;min-height:44px;cursor:pointer;font:14px/1.6 var(--mono)}
+.pull:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.pull>span{display:block}
+.ps{color:var(--mute)}
+.cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:var(--ink);margin-left:2px;animation:blink 1s steps(1) infinite}
+.out{color:var(--mute);grid-column:1}
+.out b{color:var(--ink);font-weight:600}
+.nw{white-space:nowrap}
+.re{grid-column:2;grid-row:1/span 2;width:26px;height:26px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.pull:hover .re{stroke:var(--ink)}
+.pull[aria-busy] .re{animation:spin .9s linear infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Compte à rebours : bandeau rouge et étoile verte, comme le drapeau */
+.count{background:var(--red);color:#fff;padding-block:clamp(16px,2.4vw,26px)}
+.count .wrap{max-width:1100px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px clamp(20px,3vw,40px)}
+.clock{display:flex;align-items:flex-start}
+.clock .u{display:grid;justify-items:start;padding-inline:clamp(10px,1.8vw,22px);border-left:1px solid rgba(255,255,255,.35)}
+.clock .u:first-child{padding-left:0;border-left:0}
+.clock b{font:800 clamp(34px,min(6.4vw,9vh),72px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.clock span{font:600 clamp(10px,1.1vw,13px)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.92;margin-top:8px}
+.count .txt{margin:0;font:600 clamp(15px,1.6vw,18px)/1.35 var(--sans)}
+.count .txt small{display:block;font:13px/1.5 var(--mono);opacity:.92;margin-top:4px}
+.count svg{flex:none;width:clamp(43px,6.5vw,78px);height:auto}
+
+/* Le montage du cadre, calque par calque (exports du PSD) :
+   img/stade.webp = le dessin (2086 × 1118), révélé comme un plan qui s'imprime ;
+   img/cartouche.webp et img/boussole.webp = le haut de page, posés au même endroit que sur le tirage.
+   --vx --vy --vw --vh = la partie du dessin affichée, en pixels de l'image. */
+.hero{padding-bottom:clamp(20px,3vw,32px)}
+.plan{margin:0 auto;max-width:var(--page,1100px)}
+@media(min-width:601px){.hero{padding-top:clamp(20px,4.5vh,56px);padding-bottom:clamp(16px,3vh,32px)}}
+.print{--b:calc(100cqw * 22 / 2130);--in:calc(100% - 2 * var(--b));position:relative;container-type:inline-size}
+.cart{position:absolute;z-index:2;left:calc(var(--b) + var(--in) * .01774);top:calc(var(--b) + var(--in) * .03399);width:calc(var(--in) * .535);height:auto;background:var(--bg);transition:opacity .4s}
+.compass{position:absolute;z-index:2;left:calc(var(--b) + var(--in) * .83413);top:calc(var(--b) + var(--in) * .03399);width:calc(var(--in) * .14717);height:auto;pointer-events:none;transition:opacity .4s}
+/* Cadre à graduations, comme sur le tirage : double filet, un trait sur 5 aligné sur la grille, repère au milieu de chaque côté */
+.frame{position:relative;padding:var(--b)}
+.ruler{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.ruler path{fill:none;stroke:#8fb0c9}
+.plan.zoomed .cart,.plan.zoomed .compass{opacity:0;pointer-events:none}
+.stage{--vx:0;--vy:0;--vw:2086;--vh:1118;position:relative;aspect-ratio:var(--vw)/var(--vh);overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+.plan.zoomed .stage{cursor:zoom-out}
+.zoom{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.inkw{position:absolute;inset:0}
+.zoom img{position:absolute;display:block;max-width:none;left:calc(-100% * var(--vx) / var(--vw));top:calc(-100% * var(--vy) / var(--vh));width:calc(100% * 2086 / var(--vw));height:calc(100% * 1118 / var(--vh))}
+.ghost{opacity:0}
+.scan{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 10px 2px rgba(156,192,230,.9),0 0 36px 8px rgba(156,192,230,.35);opacity:0;pointer-events:none}
+.scan::before{content:"";position:absolute;top:0;bottom:0;right:1px;width:110px;background:linear-gradient(90deg,transparent,rgba(156,192,230,.22))}
+/* Repères : une étiquette posée sur le dessin ; un toucher zoome sur le détail et ouvre son explication */
+.pin{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;height:26px;padding-right:11px;margin:-13px 0 0 -13px;border-radius:13px;background:rgba(9,34,58,.9);box-shadow:inset 0 0 0 1px #8fb0c9;color:var(--ink);font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transform-origin:13px 13px;scale:var(--inv,1);transition:scale .7s cubic-bezier(.3,.7,.2,1),opacity .3s}
+.pin i{position:relative;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-style:normal;letter-spacing:0;box-shadow:0 0 0 2px var(--ink);transition:background .2s,color .2s}
+.pin i::before{content:"";position:absolute;inset:0;border-radius:50%}
+.pin::after{content:"";position:absolute;inset:-10px -6px;border-radius:20px}
+.pin:hover i{background:#d8343a}
+.pin:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pin[aria-expanded=true] i{background:var(--ink);color:var(--red)}
+.plan.zoomed .pin:not([aria-expanded=true]){opacity:0;pointer-events:none}
+.detail{position:relative;margin:10px 0 0;padding:12px 40px 12px 14px;border-left:3px solid var(--red);background:var(--deep);font:15px/1.55 var(--sans);max-width:62ch}
+.detail b{display:block;font:600 13px/1.4 var(--mono);color:var(--mute);margin-bottom:2px}
+.x{all:unset;position:absolute;top:4px;right:4px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;color:var(--mute);font:20px/1 var(--sans)}
+.x:hover{color:var(--ink)}
+.x:focus-visible{outline:2px solid var(--ink)}
+@media(min-width:601px){.detail{position:absolute;z-index:3;left:calc(var(--b) + 16px);bottom:calc(var(--b) + 16px);margin:0;max-width:min(46ch,48%);background:rgba(9,34,58,.94);box-shadow:0 0 0 1px var(--grid2)}}
+/* Séquence : fantôme, balayage, repères (posée par le script, sinon tout reste visible) */
+.plan.armed .ghost{opacity:.13;transition:opacity .5s}
+.plan.armed .inkw{clip-path:inset(0 100% 0 0)}
+.plan.armed .pin{transform:scale(0)}
+.plan.play .inkw{animation:reveal 2.6s cubic-bezier(.5,.05,.4,1) .25s forwards}
+.plan.play .scan{animation:scan 2.6s cubic-bezier(.5,.05,.4,1) .25s forwards}
+.plan.play .pin{animation:pop .5s cubic-bezier(.3,1.6,.5,1) calc(2.9s + var(--d)) forwards}
+.plan.play:not(.touched) .pin i::before{animation:ring 2.4s ease-out calc(3.5s + var(--d)) infinite}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes scan{0%{left:0;opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(238,244,251,.75)}60%,100%{box-shadow:0 0 0 16px rgba(238,244,251,0)}}
+@keyframes fade{to{opacity:1}}
+
+/* Sections */
+h2{font:600 clamp(20px,3vw,26px)/1.2 var(--mono);margin:0 0 18px}
+h2 span{color:var(--mute)}
+section.alt{background:var(--deep)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar h2{margin:0}
+.seg{display:inline-flex;border:1.5px solid var(--line)}
+.seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;font:600 15px/1.2 var(--sans);color:var(--mute);cursor:pointer}
+.seg button[lang=ar]{font-family:var(--arab)}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.n:empty{display:none}
+.n{font:600 12px/1 var(--mono);background:var(--red);color:#fff;padding:3px 6px}
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--grid2)}
+.log>li{border-bottom:1px solid var(--grid2)}
+.log>li>a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:14px 4px;text-decoration:none}
+.log a:hover .t,.log a:focus-visible .t{text-decoration:underline;text-underline-offset:3px}
+.h{font:600 14px/1.6 var(--mono);color:var(--line);grid-row:span 2;padding-top:2px}
+.t{font-weight:600;font-size:17px;line-height:1.35}
+.log[lang=ar] .t{font:600 17px/1.7 var(--arab)}
+.m{font:13px/1.5 var(--mono);color:var(--mute)}
+.tag{display:inline-block;background:var(--red);color:#fff;font:600 12px/1 var(--mono);padding:4px 6px;margin-inline-end:8px;vertical-align:2px}
+.tag.new{background:var(--ink);color:var(--bg)}
+.log[lang=ar] .tag.new{font-family:var(--arab)}
+/* Sous un titre arabe : chasse fixe pour les lettres latines et les chiffres, police arabe pour le reste (une chasse fixe casse les liaisons de l'arabe) */
+.log[lang=ar] .m{font-family:"JetBrains Mono",var(--arab)}
+/* Même nouvelle chez d'autres médias : « +2 médias » sous la ligne, qui déplie leurs articles.
+   Le retrait reprend la largeur de la colonne des identifiants (7 caractères à chasse fixe). */
+.log>li.g>a{padding-bottom:0}
+.also{font:600 14px/1.5 var(--mono);padding-inline:calc(7ch + 18px) 4px}
+.also summary{display:flex;align-items:center;gap:9px;box-sizing:border-box;width:fit-content;min-height:44px;padding-inline-end:16px;list-style:none;cursor:pointer;font-weight:400;font-size:13px;color:var(--line)}
+.also summary::-webkit-details-marker{display:none}
+.also summary::before{content:"";flex:none;width:6px;height:6px;margin-inline-start:1px;border-inline-end:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg)}
+.log[dir=rtl] .also summary::before,.also[open] summary::before{transform:rotate(45deg)}
+.log[dir=rtl] .also[open] summary::before{transform:rotate(-45deg)}
+.also summary:hover{color:var(--ink)}
+.also ul{list-style:none;margin:0 0 14px;padding:0;border-inline-start:1px solid var(--grid2)}
+.also a,.also .x0{display:block;padding:8px 12px;text-decoration:none}
+.also .s{display:block;font:600 13px/1.5 var(--mono);color:var(--ink)}
+/* Un média au nom arabe peut figurer dans la liste française : police arabe pour ses lettres, sinon elles se détachent */
+.m bdi,.also .s{font-family:"JetBrains Mono",var(--arab)}
+.also .ot{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 14px/1.4 var(--sans);color:var(--mute)}
+.also a:hover .s,.also a:focus-visible .s{text-decoration:underline;text-underline-offset:3px}
+.log[lang=ar] .also summary{font-family:"JetBrains Mono",var(--arab)}
+.log[lang=ar] .also .ot{font:400 14px/1.7 var(--arab)}
+.more{margin:18px 0 0}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);font:600 14px/1.2 var(--mono);text-decoration:none}
+.more a[lang=ar]{font-family:var(--arab)}
+.more a:hover{background:var(--line);color:var(--bg)}
+.err{padding:16px 0;color:var(--mute);font:14px/1.6 var(--mono)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,64px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 18px 30px;text-wrap:pretty}
+.tl li::before{content:"";position:absolute;left:5px;top:8px;bottom:-8px;border-left:2px solid var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl .now::before,.tl .todo::before{border-left-style:dashed;opacity:.6}
+.tl .todo::after{background:var(--bg);border:2px solid var(--line)}
+.tl .now::after{background:var(--red);box-shadow:0 0 0 4px rgba(193,39,45,.35)}
+.tl .now b{color:#fff;background:var(--red);font:600 12px/1 var(--mono);padding:4px 6px;margin-inline-end:6px}
+.tl time{display:block;font:13px/1.5 var(--mono);color:var(--mute)}
+.tl b{font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border:1px solid var(--grid2);vertical-align:top}
+th{font:400 13px/1.5 var(--mono);color:var(--mute);width:38%;text-transform:uppercase;letter-spacing:.02em}
+td{font:500 15px/1.5 var(--inter);text-transform:uppercase}
+/* Bouton de la fiche qui déplie la vue satellite : même flèche que « +N médias ».
+   Zone de toucher de 44 px, qui mord sur la marge basse de la case pour ne pas trop grandir la ligne. */
+.sat{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;margin-bottom:-10px;cursor:pointer;font:400 13px/1.5 var(--mono);text-transform:none;text-wrap:balance;color:var(--line)}
+.sat::before{content:"";flex:none;width:6px;height:6px;margin-inline-start:1px;border-inline-end:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg)}
+.sat[aria-expanded=true]::before{transform:rotate(45deg)}
+.sat:hover{color:var(--ink)}
+.sat:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* La carte Google s'affiche dans la page, sous la ligne « Lieu ». Un simple lien ne suffit pas :
+   sur Android il ouvre l'application Google Maps, qui ignore la demande de vue satellite. */
+td.satmap{position:relative;padding:0;background:var(--deep);text-transform:none}
+.satmap::before{content:"Chargement de la vue satellite…";position:absolute;inset:0;display:grid;place-items:center;font:400 13px/1.5 var(--mono);color:var(--mute)}
+.satmap iframe{position:relative;display:block;width:100%;aspect-ratio:5/4;max-height:70vh;border:0}
+
+/* Message (README et intro) */
+.msg{max-width:62ch}
+/* pretty : pas de mot seul sur la dernière ligne (« vrai. » sur un téléphone de 412 px) */
+.msg p{margin:0 0 12px;text-wrap:pretty}
+.msg ul{margin:0 0 14px;padding-left:1.2em}
+.msg li{margin:4px 0}
+.msg .subj{font:800 clamp(22px,5.6vw,28px)/1.22 var(--sans);color:#fff;margin-bottom:14px;text-wrap:balance}
+.msg .subj .tag{font-size:.5em;padding:5px 7px;vertical-align:.3em;margin-inline-end:.15em}
+.cbody,#readme-body{border-left:3px solid var(--red);padding-left:18px}
+.msg .trailer{font:14px/1.5 var(--mono);color:var(--mute)}
+.msg .arl{font:700 1.3em/1.6 var(--arab);text-align:left;margin:0}
+/* une commande ne se coupe pas : « git » en fin de ligne et « pull » à la suivante, ça se lisait mal */
+.msg code{font:.9em var(--mono);white-space:nowrap}
+
+/* Intro git clone, au premier scan */
+.intro{position:fixed;inset:0;z-index:20;overflow-y:auto;background-color:var(--deep);background-image:var(--paper);background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+ padding:max(64px,env(safe-area-inset-top,0px)) max(16px,5vw) max(40px,env(safe-area-inset-bottom,0px))}
+.in{max-width:720px;margin:0 auto;font:14px/1.7 var(--mono)}
+.ln{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.hash{color:var(--line)}
+.hd{font-weight:600}
+.cbody{margin:22px 0 28px;font:500 clamp(17px,4.4vw,21px)/1.5 var(--sans)}
+/* Quand le message arrive, la sortie du clone s'estompe et le message apparaît ligne par ligne */
+#tty{transition:opacity .8s}
+.intro.done #tty{opacity:.45}
+.intro.done .cbody>*,.intro.done .go{animation:rise .6s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 160ms + 150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;background:var(--red);color:#fff;font:600 16px/1.2 var(--mono);cursor:pointer}
+.go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skip{all:unset;box-sizing:border-box;position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:16px;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--grid2);color:var(--mute);font:14px var(--mono);cursor:pointer;background:var(--deep)}
+.skip[hidden]{display:none}
+
+footer{border-top:1px solid var(--grid2);font:13px/1.6 var(--mono);color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}
+.lnk{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.lnk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+@media(max-width:600px){
+ /* 13 px dès 360 px de large ; en dessous le texte rétrécit, sinon « git pull » passe à la ligne */
+ .pull{font-size:clamp(11px,3.62vw,13px)}
+ /* Le résultat de git pull tient sur deux lignes : elles sont réservées dès le chargement, sinon la page descend d'une ligne quand il arrive */
+ .out{min-height:3.2em}
+ /* « depuis ta dernière visite » ferait une troisième ligne : la phrase entière reste pour les écrans larges */
+ .out .lg{display:none}
+ /* Téléphone droit : le tirage entier, titre et boussole dans le ciel comme sur le cadre ; repères en numéros seuls */
+ .print{margin-inline:calc(11px - max(5vw,16px))}
+ .pin{font-size:0;gap:0;padding-right:0}
+ .pin i{font-size:11px}
+ .detail{position:absolute;z-index:5;top:calc(100% + 10px);left:0;right:0;margin:0;max-width:none;box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 0 1px var(--grid2)}
+ .count .wrap{grid-template-columns:minmax(0,1fr) auto}
+ .clock{grid-column:1/-1}
+ /* Écran très étroit (moins de 362 px) : chiffres, libellés et marges rétrécissent avec la largeur, sinon les jours touchent les heures */
+ .clock b{font-size:clamp(26px,9.4vw,34px)}
+ .clock .u{padding-inline:min(10px,2.6vw)}
+ .clock .u:last-child{padding-right:0}
+ .clock span{font-size:clamp(9px,2.8vw,10px)}
+ .count .txt small{font-size:12px}
+ .cbody,#readme-body{padding-left:14px}
+ .in{font-size:13px}
+}
+/* Téléphone tourné : le tirage entier remplit l'écran, comme celui du bureau (100svh = hauteur avec les barres du navigateur).
+   Il est tout en haut de la page (l'en-tête git pull revient quand le téléphone est droit) : rien ne défile tout seul. */
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+ :root{--page:min(calc((100svh - 16px) * 2130 / 1162), 1100px)}
+ .term{display:none}
+ .hero{padding-top:8px;padding-bottom:8px}
+ .detail{font-size:13px;line-height:1.45;padding:10px 36px 10px 12px}
+ .detail b{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.cur,.pull[aria-busy] .re,.intro.done .cbody>*,.intro.done .go{animation:none}.zoom,.pin{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     TON MESSAGE : c'est ici qu'on le modifie.
+     data-author = le nom affiché après « Author: » dans l'intro.
+     La ligne « Signed-off-by » signe le message en bas de page, où « Author: » n'apparaît pas :
+     si le nom change, il change aux deux endroits.
+     Il s'affiche au premier scan (après le git clone) et en bas de page.
+     ================================================================ -->
+<template id="message" data-author="Antonin">
+ <p class="subj">fix: Aymane n'avait pas encore son stade</p>
+ <p>115&nbsp;000 places en 20&nbsp;×&nbsp;15&nbsp;cm, livrées avant le vrai.</p>
+ <p>La puce au dos du cadre fait un <code>git pull</code> sur le chantier&nbsp;: approche ton téléphone quand tu veux, jusqu'au coup d'envoi.</p>
+ <p class="trailer">Closes #1<br>Reviewed-by: les Lions de l'Atlas<br>Signed-off-by: Antonin</p>
+ <p class="arl" lang="ar" dir="rtl">ديرو النية</p>
+</template>
+
+<div id="intro" class="intro" hidden>
+ <button type="button" id="skip" class="skip">Passer</button>
+ <div class="in">
+  <div id="tty" aria-live="polite"></div>
+  <div id="commit" hidden>
+   <p class="ln"><span class="hash">commit 17dec2026</span> (<span class="hd">HEAD → main</span>)</p>
+   <p class="ln" id="author"></p>
+   <p class="ln" id="cdate"></p>
+   <div class="cbody msg" id="cbody"></div>
+   <button type="button" id="go" class="go">$ cd grand-stade-hassan-ii</button>
+  </div>
+ </div>
+</div>
+
+<header class="term band">
+ <div class="wrap">
+  <button type="button" id="pull" class="pull" aria-label="Relancer git pull pour récupérer les dernières actus">
+   <span><span class="ps">~/grand-stade-hassan-ii</span> $ <span id="cmd">git pull</span><span class="cur" aria-hidden="true"></span></span>
+   <span class="out" id="status">remote: récupération des actus…</span>
+   <svg class="re" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+  </button>
+ </div>
+</header>
+
+<section class="band hero">
+ <h1 class="sr">Stade Hassan II · <span lang="ar" dir="rtl">ملعب الحسن الثاني</span> · Benslimane / El Mansouria</h1>
+ <!-- Le haut de page reprend le montage du cadre, exporté calque par calque depuis le PSD.
+      Les repères se placent avec data-x / data-y, en pixels de img/stade.webp ;
+      leur explication est dans le bloc .detail de même numéro. -->
+ <figure class="plan" id="plan">
+  <div class="print">
+   <img class="cart" src="img/cartouche.webp" alt="" width="1116" height="339">
+   <img class="compass" src="img/boussole.webp" alt="" width="307" height="306">
+   <div class="frame" id="frame">
+    <svg class="ruler" id="ruler" aria-hidden="true"></svg>
+    <div class="stage" id="stage">
+     <div class="zoom" id="zoom">
+      <img class="ghost" src="img/stade.webp" alt="" width="2086" height="1118">
+      <div class="inkw"><img class="ink" id="ink" src="img/stade.webp" width="2086" height="1118" alt="Le Grand Stade Hassan II dessiné façon plan d'architecte : des toiles tendues en pointes autour de l'anneau du stade, les routes et les jardins autour, des collines au loin."></div>
+      <i class="scan" aria-hidden="true"></i>
+      <button type="button" class="pin" data-pin="1" data-x="1275" data-y="532" style="--d:0ms" aria-expanded="false" aria-controls="d1"><i>1</i>Toiture</button>
+      <button type="button" class="pin" data-pin="2" data-x="933" data-y="690" style="--d:180ms" aria-expanded="false" aria-controls="d2"><i>2</i>115&nbsp;000 places</button>
+      <button type="button" class="pin" data-pin="3" data-x="1560" data-y="1020" style="--d:360ms" aria-expanded="false" aria-controls="d3"><i>3</i>Accès</button>
+     </div>
+    </div>
+    <p class="detail" id="d1" hidden><b>1 · Toiture</b>Des toiles tendues en pointes, inspirées des tentes du moussem. Le premier mât (43&nbsp;m, 160&nbsp;t) a été levé en décembre 2026.<button type="button" class="x" data-close aria-label="Fermer">×</button></p>
+    <p class="detail" id="d2" hidden><b>2 · Tribunes</b>115&nbsp;000 places autour de la pelouse. Les sièges seront fournis par Figueras, retenu en décembre 2026. Le Maroc veut y accueillir la finale du Mondial 2030, que l'Espagne vise aussi&nbsp;: fin 2026, rien n'est encore décidé.<button type="button" class="x" data-close aria-label="Fermer">×</button></p>
+    <p class="detail" id="d3" hidden><b>3 · Accès</b>Le stade sera desservi par une gare TGV construite pour lui, sur la future ligne Kénitra–Marrakech. Marché attribué en mars 2026, pour environ 24&nbsp;mois de travaux.<button type="button" class="x" data-close aria-label="Fermer">×</button></p>
+   </div>
+  </div>
+ </figure>
+</section>
+
+<!-- Compte à rebours jusqu'au 13 juin 2030 à minuit, heure du Maroc (UTC+1) -->
+<div class="count band" id="count" role="timer" aria-label="Compte à rebours jusqu'au 13 juin 2030">
+ <div class="wrap">
+  <div class="clock">
+   <div class="u"><b id="cd-d">—</b><span>jours</span></div>
+   <div class="u"><b id="cd-h">--</b><span>heures</span></div>
+   <div class="u"><b id="cd-m">--</b><span>minutes</span></div>
+   <div class="u"><b id="cd-s">--</b><span>secondes</span></div>
+  </div>
+  <p class="txt" id="cd-txt">avant le Mondial 2030<small>Ouverture annoncée le <span class="nw">13 juin 2030</span></small></p>
+  <svg viewBox="-54 -54 108 108" aria-hidden="true"><path d="M0 -46 L27.04 37.21 L-43.75 -14.21 L43.75 -14.21 L-27.04 37.21 Z" fill="none" stroke="#006233" stroke-width="4.37" stroke-linejoin="miter" stroke-miterlimit="4"/></svg>
+ </div>
+</div>
+
+<main>
+ <section class="band alt" id="actus">
+  <div class="wrap">
+   <div class="bar">
+    <h2><span>$</span> git log --actus</h2>
+    <div class="seg" role="group" aria-label="Langue des actus">
+     <button type="button" data-l="fr" aria-pressed="true">Français<span class="n"></span></button>
+     <button type="button" data-l="ar" aria-pressed="false" lang="ar">العربية<span class="n"></span></button>
+    </div>
+   </div>
+   <ol class="log" id="log"></ol>
+   <p class="more"><a id="more" target="_blank" rel="noopener" href="https://news.google.com/search?q=%22Grand%20Stade%20Hassan%20II%22&amp;hl=fr&amp;gl=MA&amp;ceid=MA:fr">Toutes les actus sur Google News →<span class="sr"> (nouvel onglet)</span></a></p>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap cols">
+   <div>
+    <h2><span>$</span> git log --chantier</h2>
+    <ol class="tl" id="tl"></ol>
+   </div>
+   <div>
+    <h2><span>$</span> cat fiche.md</h2>
+    <table>
+     <tr><th scope="row">Architectes</th><td>Oualalou + Choi avec&nbsp;Populous</td></tr>
+     <tr><th scope="row">Capacité</th><td>115&nbsp;000 places</td></tr>
+     <!-- Coordonnées du cartouche du dessin : 33°40'40.4"N 7°16'28.6"W. La vue satellite se déplie sous la ligne ; la carte Google n'est chargée qu'à ce moment-là, et elle porte son propre bouton « Ouvrir dans Maps ». -->
+     <tr><th scope="row">Lieu</th><td>El Mansouria, Benslimane<button class="sat" id="sat-btn" type="button" aria-expanded="false" aria-controls="sat-row">Chantier vu du ciel</button></td></tr>
+     <tr id="sat-row" hidden><td class="satmap" colspan="2"><iframe id="sat-map" title="Vue satellite du chantier du Grand Stade Hassan II" allowfullscreen referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2600!2d-7.274611!3d33.677889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sfr!2sma!4v1797207000000!5m2!1sfr!2sma"></iframe></td></tr>
+     <tr><th scope="row">Emprise</th><td>100&nbsp;ha</td></tr>
+     <tr><th scope="row">Conception</th><td>Inspiré du moussem marocain</td></tr>
+     <tr><th scope="row">Escaliers</th><td>32 escaliers monumentaux</td></tr>
+     <tr><th scope="row">Jardins</th><td>Suspendus +28&nbsp;m</td></tr>
+     <tr><th scope="row">Échéance</th><td>Coupe du monde 2030</td></tr>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt" id="readme">
+  <div class="wrap">
+   <h2><span>$</span> cat README.md</h2>
+   <div class="msg" id="readme-body"></div>
+  </div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <span>BUILD 2026.12</span>
+  <button type="button" id="replay" class="lnk">Rejouer l'intro</button>
+  <span>Actus&nbsp;: Google News FR et AR, mises à jour automatiquement</span>
+ </div>
+</footer>
+
+<script>
+{
+ const $ = id => document.getElementById(id);
+ const html = document.documentElement;
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Sur ordinateur, le tirage se réduit si la fenêtre est basse : le stade entier et le compte à rebours
+ // tiennent dans le premier écran. Le reste de la page s'aligne sur la même largeur.
+ const landQ = matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
+ const fitPage = () => {
+  const root = document.documentElement.style;
+  if (innerWidth <= 600 || landQ.matches) return root.removeProperty('--page');
+  const head = document.querySelector('header.term'), hero = document.querySelector('.hero'), cs = getComputedStyle(hero);
+  const avail = innerHeight - head.offsetHeight - $('count').offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  root.setProperty('--page', Math.min(1100, Math.max(680, Math.floor(avail * 2130 / 1162))) + 'px');
+ };
+ fitPage();
+ addEventListener('resize', fitPage);
+ if (document.fonts) document.fonts.ready.then(fitPage);
+ const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+ const pad = n => String(n).padStart(2, '0');
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+ const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+ };
+
+ // ---------- Dessin : le montage révélé comme un plan qui s'imprime ----------
+ const plan = $('plan'), stage = $('stage'), zoom = $('zoom'), ink = $('ink'), frame = $('frame'), ruler = $('ruler');
+ // Cadre du tirage, mesuré sur le PSD (en pixels de l'image, g = échelle d'affichage) :
+ // filets de 3 px, 22 px du bord extérieur au dessin ; graduations de 2 px tous les 9,5 px,
+ // une grande sur 5 (alignée sur la grille) qui s'arrête 1,8 px avant le filet extérieur ;
+ // au milieu de chaque côté, la grande graduation la plus proche dépasse de 18 px.
+ const drawRuler = (vx, vy, s) => {
+  const sc = getComputedStyle(stage), W = parseFloat(sc.width), H = parseFloat(sc.height), b = parseFloat(getComputedStyle(frame).paddingLeft), g = b / 22;
+  const FW = W + 2 * b, FH = H + 2 * b, f = n => n.toFixed(2);
+  const BIG = b - 4.8 * g, SMALL = b - 12.4 * g, OUT = 18 * g;
+  let t = '';
+  const ticks = (origin, v, len, put) => {
+   for (let n = Math.ceil((v - origin) / 9.5); ; n++) {
+    const p = b + (origin + 9.5 * n - v) * s;
+    if (p > b + len + .01) break;
+    if (p >= b - .01) t += put(f(p), n % 5 === 0 ? BIG : SMALL);
+   }
+  };
+  ticks(45.5, vx, W, (x, L) => `M${x} ${f(b)}v${f(-L)}M${x} ${f(b + H)}v${f(L)}`);
+  ticks(46.5, vy, H, (y, L) => `M${f(b)} ${y}h${f(-L)}M${f(b + W)} ${y}h${f(L)}`);
+  const mid = (origin, v, len) => f(b + (origin + 47.5 * Math.round((v + len / s / 2 - origin) / 47.5) - v) * s);
+  const cx = mid(45.5, vx, W), cy = mid(46.5, vy, H);
+  t += `M${cx} ${f(-OUT)}V${f(b)}M${cx} ${f(b + H)}V${f(FH + OUT)}M${f(-OUT)} ${cy}H${f(b)}M${f(b + W)} ${cy}H${f(FW + OUT)}`;
+  const o = 1.5 * g, i = b - 1.5 * g;
+  const lines = `M${f(o)} ${f(o)}H${f(FW - o)}V${f(FH - o)}H${f(o)}Z M${f(i)} ${f(i)}H${f(FW - i)}V${f(FH - i)}H${f(i)}Z`;
+  ruler.setAttribute('viewBox', `0 0 ${f(FW)} ${f(FH)}`);
+  ruler.innerHTML = `<path d="${lines}" stroke-width="${f(Math.max(.6, 3 * g))}"/><path d="${t}" stroke-width="${f(Math.max(.5, 2 * g))}"/>`;
+ };
+ let active = null;
+ const cardInside = matchMedia('(min-width: 601px)');
+ const applyZoom = () => {
+  const pin = active && stage.querySelector(`.pin[data-pin="${active}"]`);
+  plan.classList.toggle('zoomed', !!pin);
+  if (!pin) { zoom.style.transform = ''; stage.style.removeProperty('--inv'); return; }
+  // agrandit et amène le repère au centre, sans laisser de bord vide ; quand la fiche s'ouvre
+  // dans le dessin (en bas à gauche), le repère va un peu en haut à droite pour rester à côté d'elle
+  const w = stage.clientWidth, h = stage.clientHeight, z = w < 600 ? 2.1 : 1.7;
+  const px = parseFloat(pin.style.left), py = parseFloat(pin.style.top), side = cardInside.matches;
+  const ax = side ? .6 : .5, ay = side ? .4 : .5;
+  const tx = Math.min(0, Math.max(w - z * w, ax * w - z * px)), ty = Math.min(0, Math.max(h - z * h, ay * h - z * py));
+  zoom.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z})`;
+  stage.style.setProperty('--inv', String(1 / z));
+ };
+ const placePins = () => {
+  // même cadrage que le CSS : la fenêtre --vx --vy --vw du dessin remplit la scène
+  const cs = getComputedStyle(stage), v = k => parseFloat(cs.getPropertyValue(k));
+  const vx = v('--vx'), vy = v('--vy'), s = parseFloat(cs.width) / v('--vw');
+  for (const p of stage.querySelectorAll('.pin')) {
+   p.style.left = ((p.dataset.x - vx) * s).toFixed(1) + 'px';
+   p.style.top = ((p.dataset.y - vy) * s).toFixed(1) + 'px';
+  }
+  drawRuler(vx, vy, s);
+  applyZoom();
+ };
+ placePins();
+ new ResizeObserver(placePins).observe(stage);
+ const showPin = n => {
+  active = active === n ? null : n;
+  plan.classList.add('touched');
+  for (const c of plan.querySelectorAll('[data-pin]')) c.setAttribute('aria-expanded', String(c.dataset.pin === active));
+  for (const d of plan.querySelectorAll('.detail')) d.hidden = d.id !== 'd' + active;
+  applyZoom();
+ };
+ // un repère ouvre sa fiche ; la croix ou un toucher n'importe où ailleurs que sur la fiche la referme
+ document.addEventListener('click', e => {
+  const c = e.target.closest('#plan [data-pin]');
+  if (c) showPin(c.dataset.pin);
+  else if (active && (e.target.closest('[data-close]') || !e.target.closest('.detail'))) showPin(active);
+ });
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) showPin(active); });
+
+ // l'animation attend que le dessin soit chargé ; le décodage a 0,4 s de plus au maximum
+ const loaded = ink.complete ? Promise.resolve() : new Promise(r => { ink.addEventListener('load', r, {once: true}); ink.addEventListener('error', r, {once: true}); });
+ const imgReady = loaded.then(() => Promise.race([ink.decode ? ink.decode().catch(() => {}) : null, new Promise(r => setTimeout(r, 400))]));
+ const playPlan = () => {
+  if (reduce) return;
+  imgReady.then(() => { plan.classList.remove('play'); void plan.offsetWidth; plan.classList.add('play'); });
+ };
+ if (!reduce) plan.classList.add('armed');
+
+ // ---------- Compte à rebours : jours, heures, minutes, secondes ----------
+ // Cible : 13 juin 2030 à 00:00, heure du Maroc (UTC+1). La vraie valeur s'affiche tout de suite :
+ // seules les secondes bougent, pour laisser la vedette au tracé du dessin.
+ // Une fois le coup d'envoi passé, les chiffres restent à zéro et le texte dit que le Mondial a commencé.
+ const KICKOFF = Date.UTC(2030, 5, 12, 23, 0, 0);
+ const cd = {d: $('cd-d'), h: $('cd-h'), m: $('cd-m'), s: $('cd-s')}, nf = n => n.toLocaleString('fr-FR');
+ const tick = () => {
+  const ms = KICKOFF - Date.now();
+  let t = Math.max(0, Math.floor(ms / 1000));
+  const put = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+  put(cd.d, nf(Math.floor(t / 86400))); t %= 86400;
+  put(cd.h, pad(Math.floor(t / 3600))); put(cd.m, pad(Math.floor(t % 3600 / 60))); put(cd.s, pad(t % 60));
+  if (ms <= 0) {
+   $('cd-txt').innerHTML = 'Le Mondial 2030 a commencé<small>Coup d’envoi le <span class="nw">13 juin 2030</span></small>';
+   $('count').setAttribute('aria-label', 'Le Mondial 2030 a commencé le 13 juin 2030');
+   return; // plus rien à décompter
+  }
+  setTimeout(tick, 1000 - Date.now() % 1000 + 10);
+ };
+ tick();
+
+ // ---------- Message ----------
+ const tpl = $('message');
+ // « fix: » en étiquette rouge, comme HEAD → main dans les actus
+ const message = () => {
+  const f = tpl.content.cloneNode(true), subj = f.querySelector('.subj'), m = subj && subj.textContent.match(/^(\w+(?:\([^)]*\))?!?:)\s*([\s\S]*)$/);
+  if (m) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = m[1]; subj.replaceChildren(t, ' ', m[2]); }
+  return f;
+ };
+ $('readme-body').append(message());
+
+ // ---------- Intro git clone (premier scan) ----------
+ const intro = $('intro'), tty = $('tty');
+ const host = location.hostname, seg = location.pathname.split('/').filter(Boolean)[0];
+ const onPages = host.endsWith('.github.io');
+ const repo = onPages && seg && !seg.includes('.') ? seg : 'grand-stade-hassan-ii';
+ const cloneUrl = onPages ? `https://github.com/${host.split('.')[0]}/${repo}` : repo;
+ let fast = false, playing = false, skipNow = null;
+ const wait = ms => new Promise(r => setTimeout(r, fast || reduce ? 0 : ms));
+ const line = (txt = '') => { const p = document.createElement('p'); p.className = 'ln'; p.textContent = txt; tty.append(p); return p; };
+ // Curseur du terminal, le même que derrière « git pull » en haut de page. Il suit la ligne d'invite « $ » :
+ // il clignote quand rien ne se tape, reste plein pendant la frappe (chaque lettre relance son animation)
+ // et disparaît pendant que la commande répond.
+ const cur = document.createElement('span'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
+ const promptLine = () => { const p = line('$ '); p.append(cur); return p; };
+ const typeIn = async (el, txt, speed) => {
+  const base = el.textContent;
+  for (let k = 1; k <= txt.length; k++) {
+   if (fast || reduce) { el.textContent = base + txt; return; }
+   el.textContent = base + txt.slice(0, k); el.append(cur);
+   await wait(speed);
+  }
+ };
+ // Au premier scan, la police du terminal n'est pas encore sur le téléphone. On l'attend avant la première lettre,
+ // une seconde au plus, pour que la ligne ne change pas de police en cours de frappe. « Passer » coupe l'attente.
+ const fontReady = () => !document.fonts || reduce ? Promise.resolve() : Promise.race([
+  document.fonts.load('14px "JetBrains Mono"').catch(() => {}),
+  new Promise(r => setTimeout(r, 1000)),
+  new Promise(r => { skipNow = r; })
+ ]);
+ const gitDate = d => {
+  const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const o = -d.getTimezoneOffset(), a = Math.abs(o);
+  return `${D[d.getDay()]} ${M[d.getMonth()]} ${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${d.getFullYear()} ${o >= 0 ? '+' : '-'}${pad(Math.floor(a / 60))}${pad(a % 60)}`;
+ };
+ const playIntro = async () => {
+  if (playing) return;
+  playing = true; fast = false;
+  tty.textContent = ''; $('cbody').textContent = ''; $('commit').hidden = true; $('skip').hidden = false; intro.classList.remove('done');
+  intro.hidden = false; intro.scrollTop = 0; html.classList.add('lock');
+  const p1 = promptLine();
+  await Promise.all([wait(400), fontReady()]);
+  await typeIn(p1, `git clone ${cloneUrl}`, 26);
+  await wait(300); cur.remove(); line(`Cloning into '${repo}'...`);
+  await wait(350); line('remote: Enumerating objects: 115000, done.');
+  await wait(250);
+  const rx = line();
+  for (let p = 0; p <= 100; p += 4) {
+   rx.textContent = `Receiving objects: ${String(p).padStart(3)}% (${Math.round(1150 * p)}/115000)`;
+   if (fast || reduce) break;
+   await wait(45);
+  }
+  rx.textContent = 'Receiving objects: 100% (115000/115000), 20.30 MiB | 2.03 MiB/s, done.';
+  await wait(250); line('Resolving deltas: 100% (2030/2030), done.');
+  await wait(150); const p2 = promptLine();
+  await wait(600); await typeIn(p2, 'git log -1', 70);
+  await wait(400); cur.remove();
+  $('author').textContent = `Author: ${tpl.dataset.author || ''}`;
+  // la date du commit = son tout premier scan, gardée ensuite (un vrai commit ne change pas de date)
+  let when = new Date(store.get('ghs.date') || NaN);
+  if (isNaN(when)) { when = new Date(); store.set('ghs.date', when.toISOString()); }
+  $('cdate').textContent = `Date:   ${gitDate(when)}`;
+  $('cbody').append(message());
+  [...$('cbody').children, $('go')].forEach((el, k) => el.style.setProperty('--i', k));
+  $('commit').hidden = false; $('skip').hidden = true; intro.classList.add('done');
+  // comme un terminal : si tout ne tient pas, on remonte juste assez pour voir le bouton,
+  // sans jamais cacher le début du commit
+  requestAnimationFrame(() => {
+   const top = el => el.getBoundingClientRect().top - intro.getBoundingClientRect().top + intro.scrollTop;
+   const end = top($('go')) + $('go').offsetHeight + 24 - intro.clientHeight;
+   const target = Math.max(0, Math.min(end, top($('commit')) - 20));
+   if (target > intro.scrollTop) intro.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  playing = false;
+ };
+ $('skip').addEventListener('click', () => { fast = true; if (skipNow) skipNow(); });
+ $('go').addEventListener('click', () => {
+  intro.hidden = true; html.classList.remove('lock');
+  store.set('ghs.cloned', new Date().toISOString());
+  window.scrollTo(0, 0);
+  playPlan();
+ });
+ $('replay').addEventListener('click', playIntro);
+ if (!store.get('ghs.cloned') || location.hash === '#intro') playIntro();
+ else playPlan();
+
+ // ---------- Actus (FR / AR) ----------
+ const LANG = {
+  fr: {loc: 'fr-FR', neu: 'nouveau', tab: 'nouvel onglet', also: n => `+${n} média${n > 1 ? 's' : ''}`, empty: 'Aucun article pour le moment.', more: 'Toutes les actus sur Google News →',
+   href: 'https://news.google.com/search?q=%22Grand%20Stade%20Hassan%20II%22&hl=fr&gl=MA&ceid=MA:fr'},
+  ar: {loc: 'ar-MA', neu: 'جديد', tab: 'علامة تبويب جديدة', also: n => `مصادر أخرى: ${n}`, empty: 'لا توجد أخبار حاليا.', more: 'كل الأخبار على Google News ←',
+   href: 'https://news.google.com/search?q=%22%D9%85%D9%84%D8%B9%D8%A8%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%22&hl=ar&gl=MA&ceid=MA:ar'}
+ };
+ const log = $('log'), more = $('more'), status = $('status'), cmd = $('cmd'), pullBtn = $('pull');
+ const segBtns = document.querySelectorAll('.seg button');
+ let lang = store.get('ghs.lang') === 'ar' ? 'ar' : 'fr';
+ let news = null, shown = null, busy = false, pulledAt = 0;
+ let seenRaw = null;
+ try { seenRaw = JSON.parse(store.get('ghs.seen') || 'null'); } catch (e) {}
+ const firstVisit = !Array.isArray(seenRaw), seen = new Set(firstVisit ? [] : seenRaw);
+ const isNew = it => !firstVisit && !seen.has(it.id);
+ const safe = u => /^https:\/\//.test(u) ? u : '#';
+ const ago = (d, loc) => {
+  const rtf = new Intl.RelativeTimeFormat(loc, {numeric: 'auto'}), s = (d - Date.now()) / 1000;
+  for (const [u, n] of [['year', 31536e3], ['month', 2592e3], ['day', 864e2], ['hour', 3600], ['minute', 60]])
+   if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
+  return rtf.format(0, 'minute');
+ };
+
+ const renderNews = () => {
+  const L = LANG[lang], items = news ? news[lang] : [];
+  const fmt = new Intl.DateTimeFormat(L.loc, {day: 'numeric', month: 'long', year: 'numeric'});
+  log.lang = lang; log.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  // une liste dépliée le reste quand la page se redessine (git pull)
+  const open = new Set([...log.querySelectorAll('details[open]')].map(x => x.dataset.id));
+  // Les articles s'ouvrent dans un nouvel onglet : la page reste derrière telle quelle (endroit, étiquettes « nouveau », listes dépliées),
+  // alors qu'un retour arrière dans le même onglet peut la recharger. Les lecteurs d'écran l'annoncent.
+  const out = `<span class="sr"> (${esc(L.tab)})</span>`;
+  log.innerHTML = items.length ? items.map((it, n) => {
+   const d = new Date(it.date);
+   // Même nouvelle reprise ailleurs : le script les a regroupées. « +N médias » déplie leurs articles.
+   // Une reprise sans lien (ancien format : le nom seul) reste comptée et s'affiche sans lien.
+   const o = (Array.isArray(it.others) ? it.others : []).map(x => typeof x === 'string' ? {source: x} : x).filter(x => x && x.source);
+   const also = o.length ? `<details class="also" data-id="${esc(it.id || '')}"${open.has(it.id) ? ' open' : ''}><summary>${esc(L.also(o.length))}</summary><ul>` + o.map(x => {
+    const txt = `<span class="s"><bdi>${esc(x.source)}</bdi></span>${x.title ? `<span class="ot" dir="auto">${esc(x.title)}</span>` : ''}`;
+    return `<li>${safe(x.url) !== '#' ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${txt}${out}</a>` : `<span class="x0">${txt}</span>`}</li>`;
+   }).join('') + '</ul></details>' : '';
+   return `<li${also ? ' class="g"' : ''}><a href="${esc(safe(it.url))}"${safe(it.url) !== '#' ? ' target="_blank" rel="noopener"' : ''}><span class="h" dir="ltr">${esc(it.id || '')}</span>` +
+    `<span class="t">${n === 0 ? '<span class="tag"><bdi dir="ltr">HEAD → main</bdi></span>' : ''}${isNew(it) ? `<span class="tag new">${esc(L.neu)}</span>` : ''}${esc(it.title)}</span>` +
+    `<span class="m"><bdi>${esc(it.source || '')}</bdi> <span class="nw">· <time datetime="${esc(it.date)}" title="${esc(fmt.format(d))}">${esc(ago(d, L.loc))}</time></span></span>${safe(it.url) !== '#' ? out : ''}</a>${also}</li>`;
+  }).join('') : `<li class="err">${esc(L.empty)}</li>`;
+  more.innerHTML = esc(L.more) + out; more.href = L.href; more.lang = lang; more.dir = log.dir;
+  for (const b of segBtns) {
+   const l = b.dataset.l, c = news ? news[l].filter(isNew).length : 0;
+   b.setAttribute('aria-pressed', String(l === lang));
+   b.querySelector('.n').textContent = c ? String(c) : '';
+  }
+ };
+ for (const b of segBtns) b.addEventListener('click', () => { lang = b.dataset.l; store.set('ghs.lang', lang); renderNews(); });
+
+ const pull = async animate => {
+  if (busy) return;
+  busy = true; pullBtn.setAttribute('aria-busy', 'true');
+  if (animate && !reduce) { cmd.textContent = ''; for (const ch of 'git pull') { cmd.textContent += ch; await sleep(70); } }
+  status.textContent = 'remote: récupération des actus…';
+  try {
+   const r = await fetch('news.json', {cache: 'no-store'});
+   if (!r.ok) throw new Error(r.status);
+   const d = await r.json();
+   news = {fr: d.fr || d.items || [], ar: d.ar || []};
+   if (animate) await sleep(400);
+   renderNews();
+   const all = [...news.fr, ...news.ar], nNew = all.filter(isNew).length;
+   // « updated » est la date du dernier changement de la liste : le script ne commite que lorsqu'il y a du nouveau
+   const up = d.updated ? ` <span class="nw">· dernier commit ${esc(ago(new Date(d.updated), 'fr'))}</span>` : '';
+   if (shown && all.every(it => shown.has(it.id))) status.innerHTML = `Already up to date.${up}`;
+   else if (firstVisit) status.innerHTML = `Fast-forward · <b>${all.length} articles</b> récupérés${up}`;
+   else if (nNew) status.innerHTML = `Fast-forward · <b>${nNew} nouveau${nNew > 1 ? 'x' : ''}</b><span class="lg"> depuis ta dernière visite</span>${up}`;
+   else status.innerHTML = `Already up to date.${up}`;
+   shown = new Set(all.map(it => it.id));
+   store.set('ghs.seen', JSON.stringify([...new Set([...shown, ...seen])].slice(0, 300)));
+  } catch (e) {
+   status.textContent = 'fatal: impossible de lire les actus pour le moment.';
+   if (!news) log.innerHTML = '<li class="err">Le flux n’a pas répondu. Les actus restent consultables sur Google News ci-dessous.</li>';
+  }
+  pulledAt = Date.now();
+  pullBtn.removeAttribute('aria-busy'); busy = false;
+ };
+ pullBtn.addEventListener('click', () => pull(true));
+ renderNews();
+ pull(false);
+
+ // ---------- Frise du chantier (chantier.json) ----------
+ const drawTimeline = () => {
+  const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const longDate = new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}).format(now);
+  // Un nombre reste collé à son unité (« 43 m », « 40 % », « 24 mois ») : jamais de retour à la ligne entre les deux
+  const nb = t => esc(t).replace(/(\d) (?=%|(?:\d{3}|m|t|ha|km|cm|mois|ans?|jours?|MDH|places)(?![\wÀ-ÿ]))/g, '$1&nbsp;');
+  return fetch('chantier.json', {cache: 'no-cache'})
+   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+   .then(d => {
+    const steps = (d.etapes || []).slice().sort((a, b) => String(a.quand) < String(b.quand) ? -1 : String(a.quand) > String(b.quand) ? 1 : 0);
+    const head = `<li class="now"><time>Aujourd’hui · ${esc(longDate)}</time><b>HEAD</b>tu es ici</li>`;
+    let out = '', placed = false;
+    for (const s of steps) {
+     if (!placed && String(s.quand) > today) { out += head; placed = true; }
+     out += `<li class="${s.fait ? 'done' : 'todo'}"><time>${esc(s.label || s.quand)}</time><b>${nb(s.titre || '')}</b>${s.detail ? '&nbsp;: ' + nb(s.detail) : ''}</li>`;
+    }
+    if (!placed) out += head;
+    $('tl').innerHTML = out;
+   })
+   // une frise déjà affichée reste en place si le rafraîchissement échoue
+   .catch(() => { if (!$('tl').querySelector('.now')) $('tl').innerHTML = '<li class="todo"><time>—</time>Frise indisponible pour le moment.</li>'; });
+ };
+ drawTimeline();
+
+ // ---------- Onglet laissé ouvert ----------
+ // Quand on revient sur la page après plus de dix minutes, git pull repart tout seul et la frise se recale
+ // sur la date du jour : sinon les actus et « dernier commit il y a … » resteraient ceux de la dernière ouverture.
+ // Vue satellite du chantier, dépliée sous la ligne « Lieu » de la fiche. La carte Google n'est chargée qu'au premier dépliage.
+ const satRow = $('sat-row'), satMap = $('sat-map');
+ $('sat-btn').addEventListener('click', e => {
+  const open = satRow.hidden;
+  satRow.hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', open);
+  if (!open) return;
+  if (!satMap.src) satMap.src = satMap.dataset.src;
+  satRow.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+ });
+
+ document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || Date.now() - pulledAt < 10 * 60e3) return;
+  pull(false); drawTimeline();
+ });
+}
+</script>
+</body>
+</html>

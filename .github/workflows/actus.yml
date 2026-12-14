@@ -1,0 +1,130 @@
+# Met à jour les actus du stade et publie le site sur GitHub Pages.
+#
+# Ce fichier se lance de trois façons :
+#   - tout seul, toutes les 6 heures ;
+#   - à chaque modification envoyée sur le dépôt (un texte corrigé, une étape ajoutée dans chantier.json) ;
+#   - à la main : onglet Actions > « Actus du stade » > Run workflow.
+#
+# Réglage à faire une seule fois sur GitHub : Settings > Pages > Source : « GitHub Actions ».
+# Le site est publié par ce fichier et non par le réglage « Deploy from a branch », parce que
+# GitHub ne republie pas un site quand c'est son propre robot qui enregistre un changement.
+name: Actus du stade
+
+on:
+  schedule:
+    # 00 h 17, 06 h 17, 12 h 17 et 18 h 17 en heure UTC. Pas à l'heure pile : GitHub y est saturé.
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # enregistrer news.json dans le dépôt
+  pages: write      # publier le site
+  id-token: write   # demandé par la publication GitHub Pages
+  actions: write    # garder la planification active (avant-dernière étape)
+
+# Un seul passage à la fois : le suivant attend que celui en cours ait fini.
+concurrency:
+  group: actus
+  cancel-in-progress: false
+
+jobs:
+  actus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Signer les enregistrements du robot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Le script garde les actus déjà là quand un flux ne répond pas. Il ne s'arrête en erreur que si
+      # les deux flux sont en panne : on réessaie alors deux fois, à une minute d'écart.
+      # continue-on-error : même sans actus fraîches, la suite se déroule (le site reste publiable).
+      - name: Chercher les nouvelles actus
+        id: actus
+        continue-on-error: true
+        run: |
+          for essai in 1 2 3; do
+            if python3 scripts/fetch_news.py; then
+              exit 0
+            fi
+            if [ "$essai" -lt 3 ]; then
+              echo "Essai $essai raté, nouvel essai dans une minute."
+              sleep 60
+            fi
+          done
+          exit 1
+
+      # Le script ne réécrit news.json que si la liste a changé : pas de changement, pas d'enregistrement.
+      - name: Enregistrer news.json s'il a changé
+        id: depot
+        run: |
+          if git diff --quiet -- news.json; then
+            echo "Rien de nouveau dans les actus."
+          else
+            git add news.json
+            git commit -m "actus: mise à jour automatique"
+            git push || { git pull --rebase && git push; }
+            echo "change=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Toutes les 6 heures, on ne republie que s'il y a de nouvelles actus.
+      # Après une modification du dépôt ou un lancement à la main, on republie toujours.
+      # Le site publié ne contient que la page et ses données : ni le script, ni ses tests.
+      - name: Préparer le site
+        id: site
+        if: github.event_name != 'schedule' || steps.depot.outputs.change == 'oui'
+        run: |
+          mkdir _site
+          cp -R index.html news.json chantier.json img _site/
+          echo "publier=oui" >> "$GITHUB_OUTPUT"
+
+      - name: Régler GitHub Pages
+        if: steps.site.outputs.publier == 'oui'
+        uses: actions/configure-pages@v6
+
+      - name: Envoyer le site
+        if: steps.site.outputs.publier == 'oui'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publier le site
+        id: publication
+        if: steps.site.outputs.publier == 'oui'
+        uses: actions/deploy-pages@v5
+
+      # GitHub coupe les lancements automatiques d'un dépôt public resté 60 jours sans activité.
+      # Deux protections, qui tournent même si une étape plus haut a échoué :
+      #   1. à chaque passage, on réactive la planification, ce qui remet le compteur à zéro ;
+      #   2. si le dépôt n'a reçu aucun enregistrement depuis 45 jours, on en crée un vide.
+      - name: Garder la planification active
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/actus.yml/enable" \
+            || echo "::warning::La planification n'a pas pu être réactivée cette fois-ci."
+          dernier=$(git log -1 --format=%ct)
+          jours=$(( ( $(date +%s) - dernier ) / 86400 ))
+          echo "Dernier enregistrement il y a $jours jours."
+          if [ "$jours" -ge 45 ]; then
+            git commit --allow-empty -m "chore: garde la mise à jour automatique active"
+            git push || echo "::warning::L'enregistrement de maintien n'a pas pu être envoyé."
+          fi
+
+      # Passage en rouge quand Google News n'a répondu à aucun des trois essais :
+      # GitHub envoie alors un e-mail. Le site, lui, garde les actus précédentes.
+      - name: Signaler une panne des actus
+        if: steps.actus.outcome == 'failure'
+        run: |
+          echo "::error::Google News n'a pas répondu : les actus n'ont pas été mises à jour cette fois-ci."
+          exit 1

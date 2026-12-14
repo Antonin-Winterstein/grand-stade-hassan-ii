@@ -1,0 +1,14 @@
+{
+ "aide": "Une ligne par étape. quand = date triable (AAAA, AAAA-MM ou AAAA-MM-JJ), label = date affichée, fait = true quand c'est réellement fait. Le point HEAD se place tout seul à la date du jour.",
+ "etapes": [
+  {"quand": "2024-07", "label": "Juillet 2024", "titre": "Projet dévoilé", "detail": "Oualalou + Choi avec Populous", "fait": true},
+  {"quand": "2024-08", "label": "Août 2024", "titre": "Début des travaux", "detail": "terrassement à Benslimane", "fait": true},
+  {"quand": "2026-01", "label": "Janvier 2026", "titre": "Lot toiture et façade", "detail": "attribué", "fait": true},
+  {"quand": "2026-03", "label": "Mars 2026", "titre": "Gare TGV", "detail": "marché attribué, environ 24 mois de travaux", "fait": true},
+  {"quand": "2026-05", "label": "Mai 2026", "titre": "Chantier à environ 40 %", "detail": "selon AS, premier média étranger admis sur le chantier", "fait": true},
+  {"quand": "2026-12-06", "label": "Décembre 2026", "titre": "Gradins", "detail": "Figueras retenu pour équiper les sièges", "fait": true},
+  {"quand": "2026-12-08", "label": "Décembre 2026", "titre": "Toiture", "detail": "premier mât de 43 m et 160 t levé", "fait": true},
+  {"quand": "2028-01", "label": "Début 2028", "titre": "Livraison prévue", "detail": "le Raja et le Wydad devraient y jouer avant le Mondial", "fait": false},
+  {"quand": "2030-06-13", "label": "13 juin 2030", "titre": "Coupe du monde 2030", "detail": "ouverture annoncée", "fait": false}
+ ]
+}
