@@ -221,6 +221,9 @@ td.satmap{position:relative;padding:0;background:var(--deep);text-transform:none
 
 footer{border-top:1px solid var(--grid2);font:13px/1.6 var(--mono);color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}
+.sig{display:flex;align-items:center;gap:12px}
+.sig svg{flex:none;width:30px;fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.sig svg path+path{stroke:var(--red);stroke-width:5}
 .lnk{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .lnk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -394,7 +397,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
  <div class="wrap">
   <span>BUILD 2026.12</span>
   <button type="button" id="replay" class="lnk">Rejouer l'intro</button>
-  <span>Actus&nbsp;: Google News FR et AR, mises à jour automatiquement</span>
+  <!-- La toiture de l'icône d'onglet, en petite signature. Purement décorative : les lecteurs d'écran l'ignorent. -->
+  <span class="sig"><svg viewBox="3 9 58 48" aria-hidden="true"><path d="M6 46Q13.5 40.7 17 22Q24.5 42 32 12Q39.5 42 47 22Q50.5 40.7 58 46"/><path d="M9 54h46"/></svg>Actus&nbsp;: Google News FR et AR, mises à jour automatiquement</span>
  </div>
 </footer>
 
