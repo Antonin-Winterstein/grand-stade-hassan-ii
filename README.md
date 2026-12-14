@@ -21,6 +21,7 @@ La page qui s'ouvre quand on approche un téléphone du cadre : les dernières a
 | `index.html` | Toute la page, sans rien à installer. |
 | `news.json` | Les actus. Le fichier est réécrit par le script, jamais à la main. |
 | `chantier.json` | Les étapes de la frise du chantier, tenues à la main. |
+| `manifest.webmanifest` | Le nom, les couleurs et les icônes de la page quand on l'ajoute à l'écran d'accueil. |
 | `scripts/fetch_news.py` | Lit Google Actualités dans les deux langues, écarte le hors-sujet et regroupe les articles qui racontent la même nouvelle. |
 | `.github/workflows/actus.yml` | Toutes les 6 heures, lance le script, enregistre `news.json` s'il a changé et republie le site. |
 

@@ -8,6 +8,9 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- « Ajouter à l'écran d'accueil » : le nom, les couleurs et les icônes de la page installée sont dans ce fichier. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Grand Stade">
 <meta name="theme-color" content="#09223a">
 <!-- La page est un cadeau, pas un site d'actus : on demande aux moteurs de recherche de ne pas la référencer. -->
 <meta name="robots" content="noindex">
@@ -409,6 +412,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
  const $ = id => document.getElementById(id);
  const html = document.documentElement;
  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Le navigateur ne propose pas de lui-même d'installer la page, par-dessus l'intro : l'installation reste dans son menu.
+ addEventListener('beforeinstallprompt', e => e.preventDefault());
  // Sur ordinateur, le tirage se réduit si la fenêtre est basse : le stade entier et le compte à rebours
  // tiennent dans le premier écran. Le reste de la page s'aligne sur la même largeur.
  const landQ = matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');

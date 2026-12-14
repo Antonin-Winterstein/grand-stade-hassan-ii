@@ -1,0 +1,16 @@
+{
+  "name": "Grand Stade Hassan II",
+  "short_name": "Grand Stade",
+  "description": "Les actus et l'avancement du chantier du Grand Stade Hassan II, jusqu'au Mondial 2030.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09223a",
+  "theme_color": "#09223a",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -99,7 +99,7 @@ jobs:
         if: github.event_name != 'schedule' || steps.depot.outputs.change == 'oui' || steps.enligne.outputs.retard == 'oui'
         run: |
           mkdir _site
-          cp -R index.html news.json chantier.json img _site/
+          cp -R index.html news.json chantier.json manifest.webmanifest img _site/
           echo "publier=oui" >> "$GITHUB_OUTPUT"
 
       - name: Régler GitHub Pages
