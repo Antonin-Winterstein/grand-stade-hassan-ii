@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.publication.outputs.page_url }}
+      url: ${{ steps.publication.outputs.page_url || steps.publication2.outputs.page_url }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v7
@@ -76,12 +76,27 @@ jobs:
             echo "change=oui" >> "$GITHUB_OUTPUT"
           fi
 
-      # Toutes les 6 heures, on ne republie que s'il y a de nouvelles actus.
+      # Si une publication précédente a échoué, le site en ligne est resté en arrière du dépôt.
+      # On le détecte ici en comparant trois fichiers, pour que le passage suivant rattrape le retard.
+      - name: Comparer avec le site en ligne
+        id: enligne
+        run: |
+          site="https://${GITHUB_REPOSITORY%%/*}.github.io/${GITHUB_REPOSITORY#*/}"
+          for fichier in index.html news.json chantier.json; do
+            if ! curl -fsS -m 20 -o /tmp/en-ligne "$site/$fichier?v=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" || ! cmp -s /tmp/en-ligne "$fichier"; then
+              echo "$fichier n'est pas à jour en ligne."
+              echo "retard=oui" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "Le site en ligne est à jour."
+
+      # Toutes les 6 heures, on ne republie que s'il y a de nouvelles actus ou un retard à rattraper.
       # Après une modification du dépôt ou un lancement à la main, on republie toujours.
       # Le site publié ne contient que la page et ses données : ni le script, ni ses tests.
       - name: Préparer le site
         id: site
-        if: github.event_name != 'schedule' || steps.depot.outputs.change == 'oui'
+        if: github.event_name != 'schedule' || steps.depot.outputs.change == 'oui' || steps.enligne.outputs.retard == 'oui'
         run: |
           mkdir _site
           cp -R index.html news.json chantier.json img _site/
@@ -97,9 +112,21 @@ jobs:
         with:
           path: _site
 
+      # Il arrive que GitHub ne retrouve pas tout de suite le site qu'on vient de lui envoyer.
+      # Un échec ici n'arrête donc pas le passage : on attend une minute et on réessaie une fois.
       - name: Publier le site
         id: publication
         if: steps.site.outputs.publier == 'oui'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Attendre avant un second essai
+        if: steps.publication.outcome == 'failure'
+        run: sleep 60
+
+      - name: Publier le site, second essai
+        id: publication2
+        if: steps.publication.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       # GitHub coupe les lancements automatiques d'un dépôt public resté 60 jours sans activité.
