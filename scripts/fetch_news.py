@@ -64,6 +64,13 @@ KEYWORDS = {
     "ar": ("ملعب", "ملاعب", "الحسن", "مونديال", "كأس العالم", "2030", "فيفا", "نهائي",
            "بنسليمان", "ورش", "أشغال", "مدرجات", "مقاعد", "سقف", "الصرح", "لقجع"),
 }
+# « Chantier » ne suffit pas quand le titre nomme un autre chantier : « le chantier d'Al Mahaj
+# Al Malaki », « le chantier du CHU d'Agadir ». On le reconnaît au nom propre qui suit, sauf
+# Casablanca et El Mansouria, où se trouve le stade. Un autre mot-clé dans le titre le garde
+# quand même.
+OTHER_SITE = re.compile(r"(?i:\bchantiers?\s+(?:d[eu]s?\s+(?:l[ae]s?\s+|l['’]\s*)?|d['’]\s*))"
+                        r"(?!Casablanca\b|(?:El\s+)?Mansouria\b)[A-ZÀ-Ý]")
+
 # Le stade de Fès s'appelle aussi « Hassan II » : ses actus arrivent dans le flux arabe.
 # Un titre qui cite Fès sans citer Benslimane ou Casablanca parle de l'autre stade.
 HERE = {"fr": ("benslimane", "casablanca"), "ar": ("بنسليمان", "البيضاء")}
@@ -132,7 +139,10 @@ def mentions(title, lang, terms):
 
 
 def relevant(title, lang):
-    return mentions(title, lang, KEYWORDS[lang])
+    terms = KEYWORDS[lang]
+    if lang == "fr" and OTHER_SITE.search(title):
+        terms = [t for t in terms if t != "chantier"]
+    return mentions(title, lang, terms)
 
 
 def other_stadium(title, lang):
@@ -162,6 +172,22 @@ def when(article):
 SEP = r"\s+[-–—|]\s+"
 
 
+_LATIN = str.maketrans({
+    "ب": "b", "ت": "t", "ث": "t", "ج": "j", "ح": "h", "خ": "k", "د": "d", "ذ": "d",
+    "ر": "r", "ز": "z", "س": "s", "ش": "s", "ص": "s", "ض": "d", "ط": "t", "ظ": "z",
+    "ف": "f", "ق": "k", "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "غ": "g",
+})
+
+
+def consonants(name):
+    """Les consonnes d'un nom, en lettres latines : « Telexpresse » et « تليكسبريس » donnent
+    tous deux « tlksbrs ». Sert à reconnaître un même nom écrit dans les deux alphabets."""
+    t = fold(name).translate(_LATIN)
+    for a, b in (("x", "ks"), ("p", "b"), ("q", "k"), ("c", "k"), ("v", "f")):
+        t = t.replace(a, b)
+    return re.sub(r"(.)\1+", r"\1", re.sub(r"[^bdfghjklmnrstz0-9]", "", t))
+
+
 def clean_title(title, source):
     """Google ajoute « - Nom du média » à la fin du titre, parfois suivi d'un slogan."""
     if not source:
@@ -172,7 +198,15 @@ def clean_title(title, source):
     for sep in re.finditer(SEP, title):
         tail = fold(title[sep.end():])
         if sep.start() > 0 and name in (tail, re.split(SEP, tail)[0]):
-            return title[: sep.start()].strip()
+            title = title[: sep.start()].strip()
+            break
+    # Certains sites finissent déjà leur titre par leur nom, écrit dans l'autre alphabet :
+    # « … - تليكسبريس - Telexpresse ». Ce nom-là part aussi.
+    seps = list(re.finditer(SEP, title))
+    if seps and seps[-1].start() > 0:
+        key = consonants(title[seps[-1].end():])
+        if len(key) >= 3 and key == consonants(source):
+            title = title[: seps[-1].start()].strip()
     return title
 
 
@@ -286,6 +320,8 @@ def build(fresh, old, lang):
             if not known and relevant(o["title"], lang) and o["url"]:
                 pool[o["id"]] = {k: o[k] for k in ("id", "title", "source", "url", "date")}
                 pool[o["id"]]["source"] = short_name(o["source"])
+                # Un titre enregistré avant une amélioration du nettoyage en profite aussi.
+                pool[o["id"]]["title"] = clean_title(o["title"], pool[o["id"]]["source"])
                 known = True
         except (KeyError, TypeError, ValueError):
             continue  # ancienne entrée illisible : on l'oublie

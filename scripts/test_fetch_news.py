@@ -95,6 +95,34 @@ class Nettoyage(unittest.TestCase):
         self.assertEqual(fn.clean_title("Titre - Medias24", ""), "Titre - Medias24")
         self.assertEqual(fn.clean_title("Medias24 - le chantier avance", "Medias24"), "Medias24 - le chantier avance")
 
+    def test_nom_du_media_dans_l_autre_alphabet(self):
+        # Le site finit son titre par son nom en arabe, puis Google ajoute le sien en lettres latines.
+        cases = [
+            ("ملعب الحسن الثاني يربك الحسابات الإسبانية - تليكسبريس - Telexpresse", "Telexpresse",
+             "ملعب الحسن الثاني يربك الحسابات الإسبانية"),
+            ("أشغال الملعب تتقدم | هسبريس - Hespress", "Hespress", "أشغال الملعب تتقدم"),
+        ]
+        for title, source, want in cases:
+            self.assertEqual(fn.clean_title(title, source), want)
+        self.assertEqual(fn.consonants("Telexpresse"), fn.consonants("تليكسبريس"))
+        # Un dernier morceau qui n'est pas le nom du média reste en place.
+        for title, source in [
+            ("نهائي الأحلام: المغرب - إسبانيا - Telexpresse", "Telexpresse"),
+            ("مستجدات مشروع الملعب – الرياضة - Anbaetv", "Anbaetv"),
+            ("Grand Stade Hassan II — Un marché de 285 millions de dirhams - Industrie du Maroc", "Industrie du Maroc"),
+            ("Mondial 2030 : Maroc - Espagne - Le360", "Le360"),
+        ]:
+            self.assertEqual(fn.clean_title(title, source), title[: title.rindex(" - ")])
+
+    def test_titre_deja_affiche_nettoye_aussi(self):
+        # L'article a quitté le flux : il est repris de la liste précédente, avec son titre remis au propre.
+        old = [{"id": "a0420ad", "title": "ملعب الحسن الثاني يربك الحسابات الإسبانية - تليكسبريس",
+                "source": "Telexpresse", "url": "https://example.com/a", "date": "2026-12-10T16:15:00Z"},
+               {"id": "b7060e8", "title": "Benslimane - Casablanca : le TGV avance", "source": "Le Matin",
+                "url": "https://example.com/b", "date": "2026-12-09T10:00:00Z"}]
+        self.assertEqual(titles(fn.build([], old[:1], "ar")), ["ملعب الحسن الثاني يربك الحسابات الإسبانية"])
+        self.assertEqual(titles(fn.build([], old[1:], "fr")), ["Benslimane - Casablanca : le TGV avance"])
+
     def test_nom_court(self):
         self.assertEqual(fn.short_name("Hespress Français - Actualités du Maroc"), "Hespress Français")
         self.assertEqual(fn.short_name("Hespress - هسبريس جريدة إلكترونية مغربية"), "Hespress")
@@ -131,6 +159,26 @@ class Filtre(unittest.TestCase):
             "Finalement, le budget est adopté",  # « finale » non plus
         ]:
             self.assertFalse(fn.relevant(t, "fr"), t)
+
+    def test_autre_chantier_ecarte(self):
+        for t in [
+            "Casablanca : les travaux avancent sur le chantier d’Al Mahaj Al Malaki",
+            "Le chantier du CHU d'Agadir entre dans sa dernière phase",
+            "Visite du chantier de la Tour Mohammed VI",
+            "Chantier d'Al Mahaj Al Malaki : la première tranche livrée",
+        ]:
+            self.assertFalse(fn.relevant(t, "fr"), t)
+        # Le nom qui suit est celui du stade ou de son lieu, ou un autre mot-clé est là : on garde.
+        for t in [
+            "Le chantier du Grand Stade Hassan II change d'échelle",
+            "Le chantier de Benslimane vu du ciel",
+            "Le chantier de Casablanca impressionne la FIFA",
+            "Le chantier de Casablanca avance à grands pas",
+            "Le chantier du siècle prend forme",
+            "Chantier d'El Mansouria : visite des élus",
+            "Les stades du royaume en chantier",
+        ]:
+            self.assertTrue(fn.relevant(t, "fr"), t)
 
     def test_arabe_garde(self):
         for t in [
