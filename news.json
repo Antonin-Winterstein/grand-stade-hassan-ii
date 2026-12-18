@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:56:38Z",
+ "updated": "2026-12-18T22:07:51Z",
  "fr": [
   {
    "id": "2df2236",
@@ -9,11 +9,25 @@
    "date": "2026-12-18T09:40:00Z"
   },
   {
+   "id": "196b3a2",
+   "title": "Mondial 2030: la Fondation Maroc 2030 lance le compte à rebours",
+   "source": "Le360 Sport",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMzkyT3JTWk9ZWXhYLVEyM3RHa2xrM1VNUG56LVFwaXBzUDB0Y2VHNV91M2k1cW95dEhzMURnbDQ0UFZBMXktcDJPWmpvRjdJNk9IUkx3ZDJkLWZiSlVXdGpDV2RtRWxzXzBDakpsOTZvWC1ta2pnRUdLOVRjbFlaamgyVkRkVmE4R2tabE5sZ0pUb1JESS1zdTFpTXAwVThrb0dzQWUtbXo1Q3FFTUJKd0hQQ19TckIzMlZHNzgyWQ?oc=5",
+   "date": "2026-12-18T08:44:00Z"
+  },
+  {
    "id": "9afceea",
    "title": "Mondial 2030, à 4 000 euros le billet, Casablanca rapporterait 128 millions d'euros de plus à la FIFA que Madrid",
    "source": "Bladi.net",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQ3JIX3lSbHJ6cktHUENza2hpeTZiZ24wbjhFMHVzN0NxTzl0UHNTWU5GX2dfMnBTMUxmZnlEMnNON0tzR2FfTVh0dExfMlE5SE1rRElOb3pFSDNXR3V5bmxKVnNxTUxObnBNNUxDMWZPWFJacnUzVUw0dXJGcThwWlFITXAyNGJ4cmF2ci1vWkdpTlVVcGVwTXFZbUJ4ZVBEbUQyMlpR?oc=5",
-   "date": "2026-12-17T23:00:00Z"
+   "date": "2026-12-17T23:00:00Z",
+   "others": [
+    {
+     "source": "La Releve.ma",
+     "title": "Mondial 2030: une finale à Casablanca pourrait rapporter 460 millions d’euros à la FIFA, contre 332 millions à Madrid",
+     "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBEbTVBZTAwakl2RUJBaXkxY0UwMDFuZTYwUmRoUDFaNXFfT0hTMU5Hc3MyRVMtWExqQ0U4aWZJbGE?oc=5"
+    }
+   ]
   },
   {
    "id": "159aecc",
@@ -27,7 +41,7 @@
    "title": "Mondial 2030: «Infantino a clairement misé sur le Maroc», Javier Tebas masque les difficultés espagnoles en jouant les victimes",
    "source": "Le360 Sport",
    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNc2psNDJPVjhRbWRrZlVEU21EQ0kxMmZOUlpkT1RjM3EyZ2t0eTlmT1I3RVRfeXRTUGZEZldNY0JhR3YzWTRfVE5zN1ZUVWxETmItSmtoRWIwU0M2OVU3T0RWanZkVE9PQVhKNGNFVXdWTDc5ZGJKLWk2RUNVdFhxQ0RZT0VYRzBtOXlpV2llVmR3djhmYlZhb3kycnRNaG9sdlNwUHZiNDk3QmhyRkpwQ05SS1pkdDZMdDNaS05UT1RiaHExQXl1Mm5DeTRUNzZ4RUx2X1pVRjVwSXNVbjZRNkhjNW9mcjBqdGJpLTIyMEl2azN6dGpzNHdn?oc=5",
-   "date": "2026-12-15T08:40:54Z"
+   "date": "2026-12-15T00:36:00Z"
   },
   {
    "id": "03542d1",
@@ -105,16 +119,23 @@
    "source": "Yahoo Actualités",
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ1R0MVkweFl1RlpheXZLQUZqMDRSYXlNUTRIUmp5aVJIaDhlNGMyYnl2aTVPMHY2ak95Mm5idk4zN0FNc2tPVGJiUlNWQlppOHp1SDJqMC1vX290VDctQUJJVDRTWHluSzQwM29YUVBqWUQ1aDlpLWN5amwwcnduRlZnU203bWRtWFVpTV9kSXRtNVE?oc=5",
    "date": "2026-12-07T15:11:02Z"
-  },
-  {
-   "id": "1f798db",
-   "title": "Un géant d’acier de 160 tonnes propulse le chantier du Grand Stade Hassan II vers les sommets",
-   "source": "Medias24",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYVR6cVFpdjF5T2RXWlpQUUhITFFvWXRUVzFibTVDMVlaYWRPallMUUp4Mlc1ejE1bVdlNTNYYTJ6aWptelBJM3RidmxDLVl1YjI4bEJPNkhQdlhaTU5HOEFyUk51TTQwUmZ4MlhQQW5WcFhpLV94RVhTRDdVWVgyQ3pyc3hHMHV1SGJZYWUtM2hhUlZ5Q0xFWGZHVVdzZ21EZ2c1R2ZQUU9mRXlNbG1qY2J6TFlkM0RPMW5VU055LWlTWVJoaEhQZ3ozRDBOdw?oc=5",
-   "date": "2026-12-07T08:00:00Z"
   }
  ],
  "ar": [
+  {
+   "id": "0a263ae",
+   "title": "صحيفة اسبانية تصدم غوغاء الإسبانيين بقوة \"ملعب الحسن الثاني\"",
+   "source": "جريدة المنتخب",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIN2F1cTVkRGtQNjlBZ0JRWU5aeWZPb2JpYjJmWmdKbXMyTzVNSUZ6REZ4czQ1TGtuU0J0czFIaDlaVWJ5VzlXSW5vZDAzcnY0eGYzSQ?oc=5",
+   "date": "2026-12-18T20:30:00Z",
+   "others": [
+    {
+     "source": "inews.ma",
+     "title": "صحيفة اسبانية تصدم غوغاء الإسبانيين بقوة \"ملعب الحسن الثاني\"",
+     "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE1XZEhBT2RTUTAteXBlZW5xeWVqQ1pfSnVId1NGMUVXYVNBMjNGM1FQLVA4amVtVFAwdFRrME52M0RQV1E?oc=5"
+    }
+   ]
+  },
   {
    "id": "acb5f57",
    "title": "ملعب الحسن الثاني يخطف اهتمام وفد «الفيفا»",
@@ -219,13 +240,6 @@
    "source": "زنقة 20",
    "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFB6eHpkQjdqa2ZKV0R4LTJSOHNfbC0yblM2VVhkZzhZUWxJbkFvUlBxV2JsN2wyYzVWY1k4ajF4RlZiRVds?oc=5",
    "date": "2026-12-13T11:25:46Z"
-  },
-  {
-   "id": "92a6abe",
-   "title": "بنسليمان تقترب من ملامح ملعب المونديال",
-   "source": "SNRTnews",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4wOFlMQkVmblRiN3hCZXFZclJyUzhYUDVJUHpZWEI2UWRwcDhxSmdOeDIwdHVFbVRMQ3Fyb2syQWQwWVZNUktsMENnVnhYRG8?oc=5",
-   "date": "2026-12-12T08:00:00Z"
   }
  ]
 }
