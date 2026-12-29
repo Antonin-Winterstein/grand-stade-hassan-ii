@@ -1,6 +1,41 @@
 {
- "updated": "2026-12-29T07:18:58Z",
+ "updated": "2026-12-29T20:05:30Z",
  "fr": [
+  {
+   "id": "444ab75",
+   "title": "Finale du Mondial 2030. Le Grand Stade Hassan II devance ses rivaux en capacité",
+   "source": "Medias24",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPam1nNzBkZUlfeTdqWF94cVhTSWhVRDhkT1N4MXdLQjNFV3M4T1Q1R05QZzVTd25hV0NTODlUODRTYy1kMUxRWm9VUkJ6NnpROUlqSUZqbHJCdU5JYVcxWFlPeXpCRkZIUW1rY2RxdDdtSHVnWmZ4WEVraGtkYnQ4ZmNoSk5TaWVrTWNUTFhNdVROYUtncERDNXN4WDhXYVZyQjlSSmtmNnlqUVpZM003azJOQ091VVFtRUFJ?oc=5",
+   "date": "2026-12-29T17:09:00Z"
+  },
+  {
+   "id": "9b675f5",
+   "title": "Mondial 2030 : le Santiago-Bernabéu fragilisé par sa capacité d’accueil pour la finale",
+   "source": "Hespress Français",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdDlSRlhLUFZfbGdMakZkMERsd1Bkb0lneGhOMDQ1bUxtOTlIa21idXBnVDI0bjhOOWxKSFlYcUcteGRyMllmNlg4VTE2N2did3VOR2x5a29YT0FZSXplb1hjcUhkVmM0cEhuaGZNU0F5NGc4YldBb1FYb1lEc1JSZjBRSnV1aWdDVXNVa0ZDTWVsdGF1STNwSVI5a1ZQaEVQd2ZhWWZGTkRhZ2s0X2hEQTlCei1uMmpEdlA0?oc=5",
+   "date": "2026-12-29T14:20:00Z"
+  },
+  {
+   "id": "dd2b628",
+   "title": "Mondial 2030: guerre intestine en Espagne, la presse barcelonaise vient de réaliser que le Bernabéu est trop petit pour accueillir la finale",
+   "source": "Le360 Sport",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQb3RYc0l5QUFDYkMxbmd6OGJtM1c0b0lQVlB1SUFSSm1vdWZRb3ZrUmVmUnYyX0lseU5pWG5MV3dJenQ4bmo4eE0wT2huMlJOeWlCc1dtMEw3eXBNMUZ0RTRaQkJReXJ0bkhPT2VrZElqNkNUWlRXM0Q3dWZYMmxUU3hiVTFiUTkydzA1cmZSLUZ0MDg0YzYwb0NVZ250Y2F6RTJETTN2d05uZHhjb0JHeEN6OElnelJuMmk2VjI2eEVUQlljdEtTdWlBRVlYNHNJclJ4ZTc1X25MT3ozZ0thUWRzSUU3U1pZNUJfdFotVDJhekxzVVE?oc=5",
+   "date": "2026-12-29T07:27:00Z",
+   "others": [
+    {
+     "source": "SO FOOT.com",
+     "title": "Bernabéu trop petit pour accueillir la finale du Mondial 2030 ?",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbk1uS2g3aXpfMWxsd1UwQmVOUmpJWDFjNWNzRTh3eGZpRm1hc25rSlN1TXNjOXhYNVFDclNNMVBjTTlzb3ZZTjI5eVVPbG1GYXlrVTU3dWF4ckF6NGRqWFhYdHhMcW91bmpMTkdmbEExVGpvQkIzTGZxYUQ5UVAxV0t4emh3LWJVekh4Rkh5T3dfTm9WMDY5bmRHRQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "c917f25",
+   "title": "Diapo Grand Stade Hassan II/ Santiago Bernabeu/ Camp Nou",
+   "source": "Le360 Sport",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbHRsaGZBdXRnU3NZU0ZtblZLa1Z0YlY5M3R6LThyalpmYkVCYWl6YXR6WlloRk5kTnF6WGY2bjM5eFlTU253WnNFc1pjbHppRjZpaUQ1aHQzNjV1TlJyNUlvcFFxd0tkX0lNcnVqT3NhUWlxX2hGUUM4X0xMWElQMFdOSkJON21LemlpMEFWcktPbUtfYjhhNWE4VUtpUlFVcDBrS1BUOVJSYlZBVkQyM1R4akEyRUZidllKY2FHcw?oc=5",
+   "date": "2026-12-29T04:00:00Z"
+  },
   {
    "id": "39e4953",
    "title": "Mondial 2030 : le Maroc renforce ses chances d’accueillir la finale",
@@ -77,37 +112,93 @@
    "source": "Le7tv",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNdUpDSlhyUGhjRkRiVGRqOHQ4VEZnbmdHdWVSTHk5NVJNTGZfWkh6bFhTdFRtX0I0M0Y0VHhobDJDY0NqcUhfay01dTI5bHhyd0hyeGs4Tnl2OWRORHF6VURDaXpqNDF5UFJlR2ZVdmctdjRRSk5jZkljdS1GcnhwYzZJUXBSOHRDdVVUWkF5Y2ItcGVpUjhDU1hzamYwUVdacWVaSGdCUEk1eUhzTUp3a0tYanI0TFR2WWszNWlZTndVMVFtTXgtNDJMelhlOGs1Tzl5U1RORmlscXBGTWc?oc=5",
    "date": "2026-12-23T13:39:06Z"
-  },
-  {
-   "id": "3ee04d2",
-   "title": "Mondial 2030: faut-il perdre «La Razón» pour défendre une finale en Espagne?",
-   "source": "Le360 Sport",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVGt0THdiOWVpbWI2Mi1pdm9OM2MxcHk2d1BGdkxvRHVELWRxbzhldjhSSWw4cU1TYWdZSGlya2FnOVh2RlBjMUhBTXhfVUp3c1BMZEpwcEd2ZTZwc1NZSjVHbERDVEhkeElpZG1xbG50czVONXBERkUtTnlCemF6V2swSzNNbzRyT2hzRTJ2WGZUYXRvSGNUNm9adWNaQWVJVGt0VmNTYkxKN0NRTk9fWk90LUVIXzZqM2lxR1BHa2s3S3pzNFEtcXNZNFN0WFh2LThoNQ?oc=5",
-   "date": "2026-12-22T13:27:00Z"
-  },
-  {
-   "id": "15577a8",
-   "title": "Les infrastructures pré-Mondial 2030 redessinent le marché immobilier marocain au-delà de l’événement",
-   "source": "برلمان.كوم",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUFdWOUtTTlNzdVJpaUFTT2puU1hhVktuYTJBUWpRa2FfRDBjTWJwbHFKOWZ6TUxfemxMMnhGSUZFUEtCSWFrQ3V2YWgxR3MxMTN1NGlqdmJqUTcyUUxwYkpOS3JXZjM0N25nTmY5OFFPVGYwYzRveFNUdURpb25EMzJiN1NaZTZMUEVhVElNYjRrUWxHeGNsaExuUk5aSE80TmJQcE9nQmRCRVR2VG5RMmRWMW1LeURtc0pJMHR1b2hSRlc4?oc=5",
-   "date": "2026-12-21T14:29:00Z"
-  },
-  {
-   "id": "f227f99",
-   "title": "Le Parti populaire veut que l’Espagne renonce au Mondial si le Maroc a la finale",
-   "source": "Mediaterranee",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUXowMlVMTmNSVGlLSlBIVFVzT1cyVzNFVGdVcF81aTVONFotMHh0ZGFVM19ndEFPbTBxcl9mRmUwZFZ6cjJZVVBjZGhKSlVqYzZ6ZlBRaGtYTFJweDliQ1ExQlN1MDdyVHVfWlN3eVgyVW52QTlBdEFXYkx6WUhnY3l4MmVfaTI1LVUzNVUzWVlXdE1WM1ZEcmpzQVpiNFBqd0RkZDJJT0ppUGp4MzRsTUdrZS0tcEU0SVl0QQ?oc=5",
-   "date": "2026-12-20T20:55:57Z"
-  },
-  {
-   "id": "1f0a352",
-   "title": "Si le Maroc décroche la finale du Mondial 2030, le Real Madrid pourrait fermer les portes du Bernabéu",
-   "source": "Bladi.net",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbFF3bl9TSUliYmZNTHhETnJ5WGlENmdFU21LMWFqUk1zdDlzSUp5aWJxa1FwRmJ2Zjl6OHVyOWhhN25ueXVDZ2dlcHE5cm5RVDNBY1l1amdVekp6bGtQejNvUXZwcmJzUFR2RU9BcjNhQ3hXS2NSaWtqWlJMWnZlcGtoSHJmZ3p2aFpMWE9LYUd4YzBzUllVVFFDeGtjcXByTXc4Y0hn?oc=5",
-   "date": "2026-12-20T13:00:00Z"
   }
  ],
  "ar": [
+  {
+   "id": "e2360cf",
+   "title": "بسبب النهائي.. تقرير إسباني يكشف حقيقة تهديد ريال مدريد بالانسحاب من تنظيم كأس العالم 2030",
+   "source": "لوسيت أنفو سبور",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5peVZjaG00MlZIT0FyNHNvVmFSeVpZc2pxQVdWVUZtUTBZaFUtQmttb1JLdnZfRzh3WFRKNjl6WU9VaWJJZFlMaTh5T0E4U0NPcXR3M05JYWJwRzIzU3c?oc=5",
+   "date": "2026-12-29T20:02:26Z"
+  },
+  {
+   "id": "0bef261",
+   "title": "منها ملعب الحسب الثاني المونديالي والميناء الأطلسي.. مشاريع ضخمة بالمغرب ستبلغ مراحل متقدمة خلال 2027",
+   "source": "Le 360 Arabe",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85OWRGd3d1Mmt3QUV4dmNhT0RtWUZ5SkRCLTlRTWRWMnV4SEFoRC1jSnpEUVNBNjlfUjRIUUpYNHNad2RDaWNKQnRwclJrUmhwOU9zVkM1WUZLT2NXZWdOSktTWU5JRkE?oc=5",
+   "date": "2026-12-29T18:22:43Z"
+  },
+  {
+   "id": "d0d6431",
+   "title": "ملعب الحسن الثاني يتقدم على كامب نو وبرنابيو لاحتضان نهائي مونديال 2030",
+   "source": "inews.ma",
+   "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5FdFh1UXRzaElYZjl5dUFUOUM0bGpzMFhoZHFrZmVJbjYtcWtreUVBbFhfRm9OZjZKTzdnTmh3UTRXb2c?oc=5",
+   "date": "2026-12-29T17:32:54Z"
+  },
+  {
+   "id": "db5ba9a",
+   "title": "برنابيو في ورطة قبل \"المونديال\".. ملعب الحسن الثاني يقترب من خطف النهائي",
+   "source": "هسبورت",
+   "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxNQVZVMHNEUVUyWm9TVXYyMTE2Q2tOamkwSEJ6MHk0S2V4MEk4ZzJ1VHRTVFluVm1HQ2RmdGNuUUliS0hIMnJ4aUVYVWNGeGM2YWw2cXM3cHlDNEZqRHpqbjdWRks2Q0piTXNMWUVMMzY0OVdiRzFMOUx5STUyN2ZtR19adkNKcVVYVFpUUUVQMGphWUZlM1k3YWEtUmxxdTU5SGY5QTBLcmVZVjFacEJBX09CR2tLZ2ExQnVITWpZV014N3ZwM0JYWm1COTlJbUxhVjduQ3ZjT0tCVW14TlVSZ3lLbjNKX1V2dFY0VVZERnV5a2xaQ1BxNGN6Z05vd3Zva1ZEcTNlV2E4dUJSbE9kYW5DZmdwZXJqTEpmc1p5V1RwU29UYTFuUFZxWGw0QnZYOUlpV2lobTRvU0dhOExpME9tTlBoQTEzUXlPMw?oc=5",
+   "date": "2026-12-29T16:47:00Z"
+  },
+  {
+   "id": "7346a4f",
+   "title": "سبورت/ عائق السعة يُضعف البيرنابيو ويمنح الأفضلية لملعب الحسن الثاني لاحتضان نهائي كأس العالم 2030",
+   "source": "Elbotola",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1OOElKU0dhWThQRjNDODdfNUl4YmcwZGp6RlVrVXZaQ3Z0am5LT3VrZ2xlTUhNZEl0Unk0ZGtSbGk0a1pkVUMxVXUzZkN0OTUwZ1BSd1RIYnZEeDdHQmNqbk5pRzBPbWY2TXc?oc=5",
+   "date": "2026-12-29T15:02:00Z"
+  },
+  {
+   "id": "c2b9cdb",
+   "title": "ملعب الحسن الثاني يقوي حظوظ المغرب لاحتضان نهائي مونديال 2030",
+   "source": "H-NEWS",
+   "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE56cnVqR0tDZC1jU1V3SzY1bUNjSUhCcVJET2w3LVBCY1BoS1VHeHVLUkFuQ2FfRmwwbU9XMNIBREFVX3lxTE5PMU5lRl9jNk01dkN3elpiQjdwNWUtTGp6LTVQQmtNNGpOZmlGbl9qeUNLZjdQYXZIMmRIMnhnNkxBOG5U?oc=5",
+   "date": "2026-12-29T15:00:04Z"
+  },
+  {
+   "id": "1737c4a",
+   "title": "ماركا: سانتياجو برنابيو مهدد بفقدان استضافة نهائي كأس العالم 2030 بسبب السعة الجماهيرية",
+   "source": "FilGoal",
+   "url": "https://news.google.com/rss/articles/CBMinAVBVV95cUxNWlhOYmxhUEtZYmFUQVBBa0NyVUZfVmFIeGdOdjM4eGZsOWg2aDRqNXpnNU5nQ2FwaXBTSjV0cFVOdVpmaXREbGxqR2J3S05kZTVkazhJaVVRcHE3MTh0T21Fa1lrd2dFMW93NHU3ZjRJdnVRZzFNZzR3Rkl5WDBHWGFZeTQ0aFJMS1o0NE1zOVdDUUtMYU4tdDlLeEsxM0F2bmRnQmZVYkxHZDFMaUVhbUw0TmZLTnpYT3U1M1RrYkE3cE0yY09DNUx0cktQanhTZ2lqbjZ2dzhzVDRlUUc3OU51ckwzUlNjTTBFTXdLb0l4X3NreTdla0VvMlFPRlMzSUlJdDNQZE1YdlRESUtqVTU4WHdDOGpEZGQzS1Y1andfWmlSLTZMNnlpWVk4RllBYlJKcWhRQTlSeU94Z0lHSTVDY00tcE9Jc21NY3RtcUVSazRoTUs3NUpKOTVxbVlRS24zb005aXhnWDQ5N0Jmc3hMdy1UMTNrM3NMUFk2WnV3ZUo3NDVBTDczLVBKRHJYRmFtOXhxa0NWbXNscGt6WWJVRy1ld1ZXQ1VZZ2FRQTM5bjVCTXZ6U0l1M3ZSVGF3MkFmNHljUWhXTWxnOVhHTjJ3bU42V0E4MGM3NXJSR2RjMEE0RktlaERKaEgyU3R5RjRLZGY4bWxrUENuRlJqYkFSVngzbThVMk1SbnYtdzREbmM4NnlwN21mTE5TMnlGelBfNDFCWmRXczNuT2VKUWhGQkxaeXNlOTRvS0Zfa1lLczl1ajdoRmRCeTJRbmMzcTUxeTF0RWI1TExBamh3WldRWTlpa19FYTNXWU5CTzhQZzVzS0NIRkVJVEw3N3NkR056X3B4T2lIcWVlTHhGRlFzOGtxaElHbjdDZdIBnAVBVV95cUxNWlhOYmxhUEtZYmFUQVBBa0NyVUZfVmFIeGdOdjM4eGZsOWg2aDRqNXpnNU5nQ2FwaXBTSjV0cFVOdVpmaXREbGxqR2J3S05kZTVkazhJaVVRcHE3MTh0T21Fa1lrd2dFMW93NHU3ZjRJdnVRZzFNZzR3Rkl5WDBHWGFZeTQ0aFJMS1o0NE1zOVdDUUtMYU4tdDlLeEsxM0F2bmRnQmZVYkxHZDFMaUVhbUw0TmZLTnpYT3U1M1RrYkE3cE0yY09DNUx0cktQanhTZ2lqbjZ2dzhzVDRlUUc3OU51ckwzUlNjTTBFTXdLb0l4X3NreTdla0VvMlFPRlMzSUlJdDNQZE1YdlRESUtqVTU4WHdDOGpEZGQzS1Y1andfWmlSLTZMNnlpWVk4RllBYlJKcWhRQTlSeU94Z0lHSTVDY00tcE9Jc21NY3RtcUVSazRoTUs3NUpKOTVxbVlRS24zb005aXhnWDQ5N0Jmc3hMdy1UMTNrM3NMUFk2WnV3ZUo3NDVBTDczLVBKRHJYRmFtOXhxa0NWbXNscGt6WWJVRy1ld1ZXQ1VZZ2FRQTM5bjVCTXZ6U0l1M3ZSVGF3MkFmNHljUWhXTWxnOVhHTjJ3bU42V0E4MGM3NXJSR2RjMEE0RktlaERKaEgyU3R5RjRLZGY4bWxrUENuRlJqYkFSVngzbThVMk1SbnYtdzREbmM4NnlwN21mTE5TMnlGelBfNDFCWmRXczNuT2VKUWhGQkxaeXNlOTRvS0Zfa1lLczl1ajdoRmRCeTJRbmMzcTUxeTF0RWI1TExBamh3WldRWTlpa19FYTNXWU5CTzhQZzVzS0NIRkVJVEw3N3NkR056X3B4T2lIcWVlTHhGRlFzOGtxaElHbjdDZQ?oc=5",
+   "date": "2026-12-29T13:29:00Z",
+   "others": [
+    {
+     "source": "كيفاش",
+     "title": "بسبب السعة الجماهيرية.. «سانتياغو برنابيو» يواجه عقبة في سباق نهائي مونديال 2030",
+     "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPTUp4U1Y2UERvSEQwQlpDQUozQS1BUFVvNUswM2FVM1NEbl9aZmhxb2ZndlpuM19oellacDJIZUpSRE95T1J6enFFMURMRDFWcEdKSlUzd1B6R09ZbkJ4RkZhRzJFd1VFVG9NRlRKa0ZzbzJ5NmtlbkJfSXRSWE9hNmxwQjhvYWlnbENuWTFUYTBuZVA4czYwOWFzM2Y0dVR5QlRIUEFnYWpmQWt3LTl4ZVNRcHVTNEJ3NkZpRnZJYlFwektySlNENm85Zks4a215bnZwWTh3OFZmbDJxM2t5ZlBBUkktcU5fWVY5NW5kRmFpUzUtQlo2OEtHTkhLd19Gb1JmVUM0SmRjVWM5SHVQLXpMSVhFQ3lnSTI0cUpZVVI2ZHNDV3k1WUwzcEw3SW1WcUQyYnJ5TUJ1RTREOUU0?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "e08c215",
+   "title": "مباشر/حلقة مهمة..ملعب الحسن الثاني يكتسح ملاعب إسبانيا بالدليل!/بلاتر يفضح اطماع ريال مدريد",
+   "source": "جريدة المنتخب",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB6VHN4LVV0OE1vOEU5T1c1S04zR3BXTXdPLS1RaExWUlBQUUFpYVhTSjBMSzBISG5iblVSZUZzSXRYVjh0dVBSVHhZV0RxTnNaemZ5Wg?oc=5",
+   "date": "2026-12-29T12:52:32Z",
+   "others": [
+    {
+     "source": "https://inews.ma/",
+     "title": "مباشر/حلقة مهمة..ملعب الحسن الثاني يكتسح ملاعب إسبانيا بالدليل!/بلاتر يفضح اطماع ريال مدريد",
+     "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9tYjdpZHZFdjlkcnZxRF9wSFl6Sm5fTTg2Ym82elIyeERQZzVlVU1ONUtWVkh6NjROeGxVV21rS0RSRnc?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "ba9679a",
+   "title": "بشرى للمغرب.. نقطة جوهرية تضعف فرص البرنابيو في سباق نهائي المونديال",
+   "source": "Kooora",
+   "url": "https://news.google.com/rss/articles/CBMiiAVBVV95cUxNX1NPU0EzUjBYYzJHYjJlTWYzNFBIQUx2XzlFeHlEb1k1Ul9DT0RLWjB1M1VEcGRIV3Q0b0h5LVVfdHpnRVZWSTNZWS14YV9CenpKR0JES2JyUjJUR1lHZWtUX1FLTmZyYlg0NEZXdDByOV9rcGNwc2tselFvM25ibXU0QlZTbGt5alVUZGZaU1VyVlVHSm85OUxRcEhnR3IwU25aVTdpNU5IMkZIYVVfall6NU4xVkR3d2NydEs5aGF4SURXVHlwbFJlejZnakJiNm0yam1pNVZCa1lfc1hDSWtKTzZRRjJXVkRoNGdBbzVNYVpfNFNYTDNKdU5pRTNQTkwybkNpcllScFg5b0QyN0liZlVQZ1NLNHNMSmZqMmN6eXNZNEhfdmFTQkswd0pFa09oN213aHVQZGpMbzR2cWZkT3kxNnc5b1RobUJQVE81UnNmZ2x2d1E0bEpfX0JGZGdHSGJ5M29QUU5mckpsU0wtWF9GaTRUUWZYcFpJeDlJZjdtNFg5Y0hZQUVvNDljSFE0dmJjTnVrRHAyUTRFekVPbHhmMHBJcWRySTFyQ1NiX3BoZl9RR3ZhUklOa3d3TnF1cmVUcHE4dkZtcUNnaXhMYjJBdVQwRHdVYlhNc1c5V1BON1EwdDhsMWZ3TTU5cW5ma29fVk9yM3A0Sk9OS291UUZISDVBVGFSWmwtRHV4Sk9aMDJrM3RhMlZNazVLejMzTHlOQkVfN2RveW5KMGdwZ0xGNVc4Uy1vd2EtM0pMWVJXXzg2QzVtQ0VPbjVKVFlVSFh5T1k2RnNadEY1ZHRIN3RGdTRuazI1cFJhNGl6WURhQVEtaDFKeXFRS2tjS01wR3JobjE?oc=5",
+   "date": "2026-12-29T11:55:09Z"
+  },
+  {
+   "id": "19df236",
+   "title": "30 يوماً و80 ألف متفرج.. كيف يحسم ملعب نهائي العالم 2030؟",
+   "source": "اخبارك نت",
+   "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPWkVFNkhoV3hjQkRYR3F5M2FYSHhqM25xX1FNUFZQWG83ZUQ2SFNERFU2ZVVpd2pQSk1IUFNoUDdjWkhaLWdxdWxGbHBneGxaT1V6SGdsNUFNUGktYVRFNElyZ0wtUVB1b2s0OHVENERCZUcwWm82R1dzdmdzQTRabkR5ZF9pOFgyZmJRV3lRc24zWGNNWnplSTl2cFpuTjBHeUVrWFpkMVhBeFF4QkdsMTZEekNkdjVLSkVJd3pyZFRyc0pLenpEeEJmUTZwWjF0RUFkbnBGdGtZTHRaNG5SUFVNZ2lKU2pXblpGT1JYZFozUlpuSW5jMHl4dy0tQVltLTFaaXZXMWVEdTE4WlZiUllhRW9ycmFwNk5rRlRDZGFJbWRPbUMySnZHd003RXBqYlB6WGxRZEIydnpqOFdMQjl5LXZjcENUVTVJZDJMUmdXNzN3MTlwMnJiOEh0UldnR2JxMDhJYjNHbnctc0NPbVkzVTZ6bWRBLUdMTlFUOTNDNHlPa0E2cml0QmFHQQ?oc=5",
+   "date": "2026-12-29T11:30:58Z"
+  },
   {
    "id": "6f88861",
    "title": "فرناندو هييرو يشيد بملعب الحسن الثاني وينتقد ارتباك إسبانيا حول نهائي 2030",
@@ -120,7 +211,14 @@
    "title": "سباق نهائي مونديال 2030.. أسطورة ريال مدريد يشيد بالمغرب ويوجه انتقادات لإسبانيا",
    "source": "www.ajnet.me",
    "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOWjRhUE43dmNhZ0F3U0lUNGsteGpwVHV3NG1HNlVQVjZld3hZdWtXMmZ3LVJldTlFYkswS2RXVTQ1YXhpQUMwaGh1ajBCZUlSNkZKdWFvQ0JDNkxsSWJfaE1TNkptZnZMejZPYkVDMVgwbTNXZGFPRzE4SlZkVWpZQlFkR2w3NDhNcmtlQ21DQmxMMWNGUGpET2J6d0NQaWJINXd3LXVOUWtkRHlqR2UwYTVfTTZxbDVqSzdWZ1NJbEZpS1ZZUDBtbmt5TWxsckVoZkZXMjFTWEdha0YwQTVlNG80ZkxtcU9ia0pJMUNDZGVRQ0w0WU5POXpPMElqY01VekRKbHczc2dLazJ6RUNpcWw4UzdLMU9WVlBPVXRrQ0ZiSTBkeFJDYWVHMk5sWFdBZ2dxNUkwV0RYS3dZOGVNOS1RVHNUeWFfTkNxRGVfX2lRb3ZD?oc=5",
-   "date": "2026-12-27T07:48:30Z"
+   "date": "2026-12-27T07:48:30Z",
+   "others": [
+    {
+     "source": "الجزيرة نت",
+     "title": "سباق نهائي مونديال 2030.. أسطورة ريال مدريد يشيد بالمغرب ويوجه انتقادات لإسبانيا",
+     "url": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxOeERucVZkRFkwVXRFdmYwd1dIWHphNFFhV3JmLXNTSXE5TEtrcld1ZVRvOEZoMEp4YjJCS2NRZld2Vi1fMEoyOFZ2Vy1GWUxnZ0w3alFuTDVINno3OGh0MnpYWU9PVFBtTlNnVXNKekFKVHdfNDdhTEVBRnhIcndiY3JidUZGVTlCTVd5dmQwTElrRmlhSnFwdnNzUTFuSFkwUTRkRVVBVmE1MERENHZndllBWFFMY3JVdU1VdEhxdUY5UFBFT2hIVXpOSHpxbHdDNUZ5OXFjQVNWYnVpcTlmZExwYkptTjhhNmRZSTV1cG9fTm45cVlUNC01R1hjVW1PWmtROEZMVDd0YkFxYmkyM1JHOWY1YWNNUFhGNkpHTm5fS1Q2T0hyYTJWNDI5dnA2d2xxV3lqdUNNLXdZblNxV3VqWDh6UmVlS3YtVlVYWkZIc2c1ZjFNaTZzZw?oc=5"
+    }
+   ]
   },
   {
    "id": "62dc54f",
@@ -149,76 +247,6 @@
    "source": "مغرب تايمز",
    "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNOXFoOS1QUzlNc1RabXQzNkYyellXb1k5OEFobGJaNm96VWt0elNYdXpFR1RNSE9JUGFKekZFa2cxcWRpN05KZE5wNmVRS1l6Mk8zeFBMbUxnQWRDLUkzVk5ObXF1a1Z1ZGltM1VvRWlrcU84NlU5blpWRFFGUkFWcE9kclVXWE9zNmp1SW1jNDYwUXY2TU1hRkFzMURISHUtaXU4NXZXanZOdHhfMHJOOEpYWFNhOWszRFdpVS1pZVZ5M2dXUEYxYWktQTdlTGpyWVJfYzlNSEhGellGWVg3QzVYOFBWZHRfOTFhNThsNUtNYkU4ektkTnpmZUw5d1hwajNSOFdyN1RHRzh0YVlnMnFjZlpFMWpzRkhCM3NNV2QxaGpCUUVvZGpXN19feGZFLXpwNWp4SDJBczIyaS1lY0tRWG95MF9qZEc0?oc=5",
    "date": "2026-12-26T10:11:00Z"
-  },
-  {
-   "id": "6aa69e4",
-   "title": "أس: المغرب يتمسك بحقه في استضافة نهائي مونديال 2030 ويصعد مطالبه التنظيمية",
-   "source": "lematinsports",
-   "url": "https://news.google.com/rss/articles/CBMi6ARBVV95cUxOOHRrd1VybnJCUWRiUUR5N3RrN2o1TWh3em1PcnUxNDRfSjVBMnhxNWIxa1M5M0JYeEJEWWs5bnNQUHZVYlNOeXlVTVQ4dU1jMkh1RnRneDk2Y085SHlzMDFVVmFzYUQxSW1JWlU1LWxpVnBTUk5mT3J2RVNqUHI1U0hHbi1FR0xKanlxa1dZU1oyWVN6WlNPLTNkWUNBeTF4QnVkYzFjM1pmM3NLM0Y0NFlzQXBvdGtQVXJDcG80TmVjczhUbkNNbUFjY1pxSTZyX1VNXzZXOTVmekM3RnpyRWdKRUE0d21iX0VaZGVVaUZUSDk3MW5BT2lManZQYXU3eGRNQlJnOVpuX1U1QVZiNkgyQmY5T0NQcWJIQ09FRVdNRzBDRXpDNlNZWnFzR1FiNW9YS2l0Tmt3Z1NWRmprTnpiZGExV3FNR0Z2ZjVob0g4SXVRWnhyZUItTTBvd1BnZ2JvYmMzbVhNLXR2M3VBa0JqSlBCaWNZZlpGNUhxNVFDbkJKU3FLNFo4UW1oak56TmFDRnJNaVpTdHkzemJnSXY5X2lOeGI4ZkRkeTRuVmlDcTZja0hEbUxyTmdYMnY4dk1aeUJfQXJCSm4yY3BleGx2dF9KX3FqSjVSQzVhZjdZZTdwc0ktYmtaMjhlYTZIc1pMTVZGZ19VYml6RzEtQUpuRjZjTzhyN2NCcGlxYW1JTk5ld08wMTN3UVN1QXZ6TGszUFBwU3ZNdEpJUWZhY2xLRHFyLTNtT2MwbTFrUGFhdzU5OUlhdkoyX2ViZlY1QTJTUUFvUE5WeDFpQlRqS01YckQ0aTdz?oc=5",
-   "date": "2026-12-25T16:56:00Z"
-  },
-  {
-   "id": "8611a1b",
-   "title": "أماجو بينيك يدعم الدار البيضاء لاحتضان نهائي مونديال 2030 ويدافع عن المغرب",
-   "source": "ihata",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1GNG91MS1yQUwwM21MUU40MmpZWEREVi1kUjA0eTRiLWVlWjRjRTF5d19oVGF2T1kweDVBVmMwS0NxUC1NVHFEZFZoSXQwc0xqR3d5ZUJKN0NyQnVjc1lxdXJCR1JBSmtkd2JiMkdWYlQ?oc=5",
-   "date": "2026-12-24T14:14:41Z"
-  },
-  {
-   "id": "897c328",
-   "title": "صحيفة إسبانية: المغرب يتصدر سباق استضافة مونديال الأندية 2029",
-   "source": "H-NEWS",
-   "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE1rN3hmcV9ocDdhclJfSHpCd3c1UHJnVTJJV1ZXa2x6N1NNU2xJZlNSaEdsenhFd18zdklVM9IBREFVX3lxTE1Gamlzb1J1Q2txZ0xBUGFsT0RveWdiZG9qdHkwR1pXdFdVd3FNekZtYzhPX3ZfbzlNcmpVU1lWT3BHUGZp?oc=5",
-   "date": "2026-12-24T14:00:24Z"
-  },
-  {
-   "id": "0d3417b",
-   "title": "\"أ.ب.س\".. المغرب يؤكد أنه يشكل تهديدا لملف إسبانيا لاستضافة نهائي مونديال 2030",
-   "source": "مشاهد 24",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UamFUODRMTGhYMWZLeG1qNmdHLTRjMVZfOUhJQlE5SXpaN2hhbXhpQmZUMm1HN0hWRGpHSndCOWtlRmlIYzVrZUxpNTlXanpzemc?oc=5",
-   "date": "2026-12-24T13:12:54Z"
-  },
-  {
-   "id": "af243a6",
-   "title": "وفد «الفيفا» يواصل جولته التفقدية بالمغرب من بوابة أكادير قبل التوجه لملعب الحسن الثاني",
-   "source": "www.alakhbar.press.ma",
-   "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxOZmtVTlU0eGVkclhwQlNfWUp0b2oxcmo3OUJXcndXZ1ZzUTl2SGJoVlVHVFlaMlRPVWo4Slp1amFwWFhqSXBKdFZmVUpIQWoxazNMOHBDb0lPS2xwOVU3cUJRbHk5THA1M3VBbzNjVC00RkctYTE5dk5XNGlMQkR2c1p6WDBhUF9oRkdRN2x3RkFPbDNZSklPTWs0UHVkbjVySHNLTDFKaTJYTmRlWXhJRWVfYXZQWXJiaEpac0pzanRZaGRKUHJvR2R5TEotb1pDODdTVFdLRldla3ZLdk95WE5SRkdMUG5KS2FKcTFndTU3SXFyUmlVSVNYSTF6ZkpzYmhTb2JWZjc3QXdkY3hsUUZaOUFCZXNVY0JIbjFENmF6WG4zMVhSdGZsUDFjYlpDUzgzY0o1SGhINFc1WlVSOU1YdFJ1Sy1oc0Fz?oc=5",
-   "date": "2026-12-24T08:00:00Z"
-  },
-  {
-   "id": "4028c86",
-   "title": "ملعب الحسن الثاني يربك حسابات مدريد: تصاعد التوتر بين إسبانيا والمغرب حول نهائي مونديال 2030",
-   "source": "الموقف الرياضي",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBYV0JEcFhoQ1ppQWdlRTVSUGs0QWVRN3FVYldFdV9iRFI4YktkZjExZTU1eDNLTE12SHdTUWNmWVU3U2xvMWQ3bmRZZVhReUE?oc=5",
-   "date": "2026-12-23T12:33:25Z"
-  },
-  {
-   "id": "b8f1d0a",
-   "title": "ريال مدريد يلوح بالانسحاب وسط تنافس المغرب على نهائي المونديال",
-   "source": "Hespress",
-   "url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxQVXJmeVdYZUhLU3hPNTVCbXhWMmhnWXE5ZXRGLTJ6eHZlRE85RXRER0VUdmZrNUM0R2F0blNCa08tdW1nakFPdE5wamRQdlVNTjVOY2E0am1UNllDMFdNV2w4Y25TRFJ5dG55Y2NGTjA5emxncTB5VTdqcUlxYms3NS05V1BxUk0yMUVHcmhkcVFSOFg4OEt5d1NMLU1reWNENXJUSC1sNjZRem9zaVZxbi1aUjdUZTBCb01JNVhSLURTX3d6cGRubHhyVTViRjFiY1ZZUzVQZHNlZl9zWi12aTRoRmY4eFUwN2J2cXVTdFRRckJGeHQzUHNWcXZKOExMcE9LbUFMSDNpSW5QbzExRGxkajZpbUNnaXR3dVBzQ1A5TERMQndEX0FzekZKS3NBRnRBT2dqeDFZcHJ0TF9ldVpzWi0ybFhWSEVOS2pZaUdILUlrUmw0?oc=5",
-   "date": "2026-12-22T23:00:25Z"
-  },
-  {
-   "id": "4dfadab",
-   "title": "مونديال 2030. ملعب بنسليمان يعادل البرنابيو في تنقيط \"الفيفا\"",
-   "source": "ميد راديو",
-   "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNMjBYN25zRDBNZVoxWnNXcjJmc2JfRG16cUpwRjBhalFlRHFwcGpMdHQzYXZia3c3aWQ4cDFyb0MyUXhRV2VFOG9GcWV4c3VPeElVLVNLQkNlQ05aSzBDYThfekhiQUZub0wtTU9XMlcwSVpvZGtVaXNkWE5xcDFqbFB6dkN6YjhSdm9YVGFkS3c4V1lrcEkteTZmVTJYX3JGYzBVYnJ6UlV6Rll5S0tKS2hDTTR6QVYwenJBeW5Kd3F4WjB2V09iaVFjNFBac2VJUFdIaGRCejVfbnNpUGdpSkJMOGd1R29EWWd1ZnNYbDBPUGZfYzJaSzBUcUxSYXoyWnVnR2hfa0lpclJwUzNrWHlfU2k3QzJ6TEZuWnp4QmZRT0dOaU8ycmJveUhjX3U0S2p4WTRBWUpIZWpsNFM3RHhwZWN1T1h2MkE?oc=5",
-   "date": "2026-12-22T22:54:00Z"
-  },
-  {
-   "id": "48a4fa6",
-   "title": "المغرب أم إسبانيا؟ الذكاء الاصطناعي يحسم جدل نهائي مونديال 2030",
-   "source": "winwin",
-   "url": "https://news.google.com/rss/articles/CBMinwRBVV95cUxOMXJ1ekQ5aHBIQ0VMbUFibmdOQkF0RDZBNEIzbnl3eENYeUhEamFIUlpKbzhvdFF5SlJyc3pvSE51U1g4NVB5ZTJIV281T0VGSGctTVpDbnNoZ0dHdjIwaGhqLXhZTmY4ZEo0Q2N3bExOM2MtRFh1ZTh1SHdZMFVtb0pUbDBSVk1KQ3BUY0pWdGE0RWhwT3VvakN0SGZfc0hNS1YwczhzaEZ2MWh4Mng3Y1BKek54SmZmeUxkelNWaDZrWmkxQW56eksyMUlCcFhUUTBMNnU1SmgxSlh2YU5uTVhsUm9mRVUwOXZCVDJWMkFtVW9JakVJcnNrT0p4Qlo2YW11SnVUY1ByX0hJNDNoVFQ0OWxOcERqdkNKVGFQUXFILVdDRHlxcVhNZE0zY0ZZb0RiaExuZXAzVm5hMFpPdGJhQ04zNXlfREFxOU9Ock44NENNVVVjZ2Z5ZTJLbW1IU29wUndXalJuWjVYLXJXMFRjblVXbHdBTVdWSGFBMmtwMWUzQ28xZWZfMHRFWUozVTE4Si1QWC1CUkFIZjVsVU5lb2xxc0Jvak92djh5MWpMOTZGb0JqbU5Ea3dyd3VlME5wM25sVHFnR1d5OHZtakQ5SVRDOUNWT09Wd1JMSC01MFZMUWduM3Zfcjd1bmRiVG5BT1RocmlsZHNJZ0hhYUl0bXhIUk1aNVdiSF9TLU9DSGV5WHcxSHlLNlNLYW8?oc=5",
-   "date": "2026-12-22T19:50:42Z"
-  },
-  {
-   "id": "64b875f",
-   "title": "مونديال 2030: المغرب يخلط أوراق إسبانيا وريال مدريد يلجأ إلى أسلوب الابتزاز .. إما النهائي أو الانسحاب!",
-   "source": "Akhbarona",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQOFBpUER3a3dLcWZFU0VCbmUteDdWdHlIbTlEREd1WWRhWWl1YlViNmR3N1FuQ2tYTXctOUtud01rcFJBOFlnOVJRdVUzek5jTjdQS1R0ejZyQlV2NTBJUWZGNA?oc=5",
-   "date": "2026-12-22T16:21:00Z"
   }
  ]
 }
